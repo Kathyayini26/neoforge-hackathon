@@ -310,8 +310,8 @@ Source: [`data/evaluation/evaluation_v2_report.md`](data/evaluation/evaluation_v
 
 ## Team
 
-1. Ananthasai L P
+1. Ananthasai L 
 2. Kandula Jahnavi
 3. Kathyayini Prabhu
 4. Niveditha H G
-5. Sai Nieojitha
+5. P Sai Nieojitha
