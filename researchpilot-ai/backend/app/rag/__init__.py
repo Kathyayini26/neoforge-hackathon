@@ -1,0 +1,1 @@
+"""Plain RAG baseline pipeline."""

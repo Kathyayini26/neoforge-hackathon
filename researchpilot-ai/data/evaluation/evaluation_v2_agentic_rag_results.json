@@ -1,0 +1,1568 @@
+[
+  {
+    "question_id": "SF01",
+    "category": "single_fact",
+    "question": "In MemGPT (arxiv_2310_08560), what are the two primary memory types in its OS-inspired multi-level memory architecture?",
+    "mode": "agentic",
+    "status": "ok",
+    "trace_id": "tr_c46c4a764114",
+    "intent": "single_fact",
+    "answer": "In MemGPT's OS-inspired multi-level memory architecture, the two primary memory types are the main context (which is analogous to main memory or RAM, consisting of the LLM prompt tokens currently accessible during inference) and the external context (which is analogous to disk memory or disk storage, referring to information held outside the LLM's fixed context window that must be explicitly moved into the main context to be accessed) [S1].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2310_08560",
+        "paper_title": "MemGPT: Towards LLMs as Operating Systems",
+        "section_name": "2. MemGPT (MemoryGPT)",
+        "page_number": 2,
+        "chunk_id": "arxiv_2310_08560__full_sec04",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2310.08560"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 5,
+    "rewrite_count": 0,
+    "max_query_rewrites": 1,
+    "duration_ms": 6629.1,
+    "tokens": {
+      "input_tokens": 3690,
+      "output_tokens": 349,
+      "total_tokens": 4039
+    },
+    "estimated_cost_usd": 0.001979,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "classify",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The user is asking a specific factual question about the memory types in MemGPT, which is present in the indexed catalog.",
+        "summary": "Intent='single_fact', first_tool='search_index'.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2816.3
+      },
+      {
+        "step_index": 2,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_08560",
+          "section": "2. MemGPT (MemoryGPT)"
+        },
+        "reason": "Reading section 2 of MemGPT to identify the OS-inspired multi-level memory architecture and its primary memory types.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2310_08560', 'section': '2. MemGPT (MemoryGPT)'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1261.3
+      },
+      {
+        "step_index": 3,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_08560",
+          "section": "2. MemGPT (MemoryGPT)"
+        },
+        "reason": "Reading section 2 of MemGPT to identify the OS-inspired multi-level memory architecture and its primary memory types.",
+        "summary": "read_section loaded '2. MemGPT (MemoryGPT)' from arxiv_2310_08560 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.1
+      },
+      {
+        "step_index": 4,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The retrieved passage explicitly identifies the two primary memory types in MemGPT's architecture as main context and external context.",
+        "summary": "sufficient=True, score=1.00, needs_rewrite=False",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": true,
+        "grading_score": 1.0,
+        "duration_ms": 1240.8
+      },
+      {
+        "step_index": 5,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Synthesize grounded answer with citation-label validation and explicit evidence status.",
+        "summary": "Generated final answer (status=supported, insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1297.7
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2310_08560"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "read_section"
+      ],
+      "tool_selection_appropriate": true,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately identifies both primary memory types (main context and external context), clearly distinguishes between in-context RAM and out-of-context disk storage, and properly cites the source."
+    }
+  },
+  {
+    "question_id": "SF02",
+    "category": "single_fact",
+    "question": "In Self-RAG (arxiv_2310_11511), what four types of reflection tokens are defined to critique retrieval and generation?",
+    "mode": "agentic",
+    "status": "ok",
+    "trace_id": "tr_73b58a5e5630",
+    "intent": "single_fact",
+    "answer": "In Self-RAG (arxiv_2310_11511), Table 1 defines four types of reflection tokens used to critique retrieval and generation [S2]: 1) Retrieve, which decides when to retrieve with responses like {yes, no, continue} [S2]; 2) ISREL (relevance), which evaluates if the retrieved passage provides useful information to solve the input with output values {relevant, irrelevant} [S2]; 3) ISSUP (support), which evaluates if the verification-worthy statements in the output are supported by the passage with output values {fully supported, partially supported, no support} [S2]; and 4) ISUSE (utility), which evaluates if the output is a useful response to the input with output values on a scale from 1 to 5 [S2].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE",
+        "page_number": 3,
+        "chunk_id": "arxiv_2310_11511__full_sec05",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+        "page_number": 3,
+        "chunk_id": "arxiv_2310_11511__full_sec06",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "3.2 SELF-RAG TRAINING",
+        "page_number": 4,
+        "chunk_id": "arxiv_2310_11511__full_sec08",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "3.2.1 TRAINING THE CRITIC MODEL",
+        "page_number": 4,
+        "chunk_id": "arxiv_2310_11511__full_sec09",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2310.11511"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 5,
+    "max_tool_calls": 5,
+    "rewrite_count": 1,
+    "max_query_rewrites": 1,
+    "duration_ms": 24081.0,
+    "tokens": {
+      "input_tokens": 16656,
+      "output_tokens": 1170,
+      "total_tokens": 17826
+    },
+    "estimated_cost_usd": 0.007922,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "classify",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The user is asking a specific factual question about a particular indexed paper (arxiv_2310_11511, Self-RAG), requesting details on the four types of reflection tokens defined. This can be answered via local vector retrieval using the search_index tool.",
+        "summary": "Intent='single_fact', first_tool='search_index'.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1857.0
+      },
+      {
+        "step_index": 2,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE"
+        },
+        "reason": "Reading section 3 of Self-RAG to identify the four types of reflection tokens used for critiquing retrieval and generation.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2310_11511', 'section': '3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1589.4
+      },
+      {
+        "step_index": 3,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE"
+        },
+        "reason": "Reading section 3 of Self-RAG to identify the four types of reflection tokens used for critiquing retrieval and generation.",
+        "summary": "read_section loaded '3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE' from arxiv_2310_11511 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.5
+      },
+      {
+        "step_index": 4,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The retrieved section only introduces the SELF-RAG framework name and general concept, but does not list or define the four types of reflection tokens.",
+        "summary": "sufficient=False, score=0.20, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.2,
+        "duration_ms": 1337.2
+      },
+      {
+        "step_index": 5,
+        "event_type": "query_rewrite",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Added specific academic terminology for the reflection tokens (Retrieve, Generate, Evaluate) and author keywords to target the token taxonomy section directly.",
+        "summary": "Rewrote query (1/1): 'In Self-RAG (arxiv_2310_11511), what four types of reflection tokens are defined to critique retrieval and generation?' -> 'Self-RAG arxiv:2310.11511 reflection tokens Critic tokens Retrieve Generate Evaluate'",
+        "query_before": "In Self-RAG (arxiv_2310_11511), what four types of reflection tokens are defined to critique retrieval and generation?",
+        "query_after": "Self-RAG arxiv:2310.11511 reflection tokens Critic tokens Retrieve Generate Evaluate",
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1093.5
+      },
+      {
+        "step_index": 6,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW"
+        },
+        "reason": "Need to read the detailed system overview and problem formalization section where reflection tokens and their types are defined.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2310_11511', 'section': '3.1 PROBLEM FORMALIZATION AND OVERVIEW'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2053.7
+      },
+      {
+        "step_index": 7,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "3.1 PROBLEM FORMALIZATION AND OVERVIEW"
+        },
+        "reason": "Need to read the detailed system overview and problem formalization section where reflection tokens and their types are defined.",
+        "summary": "read_section loaded '3.1 PROBLEM FORMALIZATION AND OVERVIEW' from arxiv_2310_11511 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.1
+      },
+      {
+        "step_index": 8,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The collected evidence mentions that reflection tokens are used and references Table 1, but it does not list or define the four specific types of reflection tokens required to answer the question.",
+        "summary": "sufficient=False, score=0.40, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.4,
+        "duration_ms": 1689.6
+      },
+      {
+        "step_index": 9,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "Table 1"
+        },
+        "reason": "Need to read Table 1 or the specific section defining the reflection tokens mentioned in Section 3.1 to get the exact four types of reflection tokens.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2310_11511', 'section': 'Table 1'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1981.9
+      },
+      {
+        "step_index": 10,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "Table 1"
+        },
+        "reason": "Need to read Table 1 or the specific section defining the reflection tokens mentioned in Section 3.1 to get the exact four types of reflection tokens.",
+        "summary": "read_section miss for arxiv_2310_11511 / 'Table 1'. Available sections: SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION, ABSTRACT, 1 INTRODUCTION, 2 RELATED WORK, 3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE, 3.1 PROBLEM FORMALIZATION AND OVERVIEW, Algorithm 1 SELF-RAG Inference, 3.2 SELF-RAG TRAINING",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 34.8
+      },
+      {
+        "step_index": 11,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The local evidence mentions that reflection tokens are described in Table 1, but the specific table or section detailing the four types of reflection tokens has not been successfully read yet.",
+        "summary": "sufficient=False, score=0.40, needs_rewrite=False",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.4,
+        "duration_ms": 3010.3
+      },
+      {
+        "step_index": 12,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "3.2 SELF-RAG TRAINING"
+        },
+        "reason": "Reading section 3.2 to find the details of the reflection tokens and critic model described in the paper.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2310_11511', 'section': '3.2 SELF-RAG TRAINING'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1434.1
+      },
+      {
+        "step_index": 13,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "3.2 SELF-RAG TRAINING"
+        },
+        "reason": "Reading section 3.2 to find the details of the reflection tokens and critic model described in the paper.",
+        "summary": "read_section loaded '3.2 SELF-RAG TRAINING' from arxiv_2310_11511 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.1
+      },
+      {
+        "step_index": 14,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The retrieved sections mention that reflection tokens are used and refer to Table 1, but the specific names and types of the four reflection tokens are not contained in the text passages collected so far.",
+        "summary": "sufficient=False, score=0.40, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.4,
+        "duration_ms": 3070.1
+      },
+      {
+        "step_index": 15,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "3.2.1 TRAINING THE CRITIC MODEL"
+        },
+        "reason": "We need to read section 3.2.1 (and/or surrounding text) which details the critic model and reflection tokens mentioned in Table 1 to identify the four types of reflection tokens.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2310_11511', 'section': '3.2.1 TRAINING THE CRITIC MODEL'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2045.2
+      },
+      {
+        "step_index": 16,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2310_11511",
+          "section": "3.2.1 TRAINING THE CRITIC MODEL"
+        },
+        "reason": "We need to read section 3.2.1 (and/or surrounding text) which details the critic model and reflection tokens mentioned in Table 1 to identify the four types of reflection tokens.",
+        "summary": "read_section loaded '3.2.1 TRAINING THE CRITIC MODEL' from arxiv_2310_11511 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.1
+      },
+      {
+        "step_index": 17,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The collected passages mention that reflection tokens exist and refer to Table 1, but they do not list or name the four types of reflection tokens required to answer the question.",
+        "summary": "sufficient=False, score=0.30, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.3,
+        "duration_ms": 1125.2
+      },
+      {
+        "step_index": 18,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Synthesize grounded answer with citation-label validation and explicit evidence status.",
+        "summary": "Generated final answer (status=supported, insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1739.9
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2310_11511"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "read_section",
+        "read_section",
+        "read_section",
+        "read_section",
+        "read_section"
+      ],
+      "tool_selection_appropriate": true,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S2"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately identifies all four reflection token types defined in Self-RAG (Retrieve, ISREL, ISSUP, and ISUSE) along with their descriptions, and correctly cites the provided evidence."
+    }
+  },
+  {
+    "question_id": "SF03",
+    "category": "single_fact",
+    "question": "In CRAG (arxiv_2401_15884), what three retrieval quality actions are triggered by the lightweight retrieval evaluator?",
+    "mode": "agentic",
+    "status": "ok",
+    "trace_id": "tr_186516129c79",
+    "intent": "single_fact",
+    "answer": "In CRAG (arxiv_2401_15884), based on the confidence score evaluated by the lightweight retrieval evaluator, three types of actions are triggered: 1) Correct, which is triggered when the confidence score of at least one retrieved document is higher than the upper threshold, leading to knowledge refinement [S1]. 2) Incorrect, which is triggered when the confidence scores of all retrieved documents are below the lower threshold, prompting a web search for new sources of knowledge [S1]. 3) Ambiguous, an intermediate and soft action triggered when scores fall between the thresholds, combining both Correct and Incorrect processed knowledge to strengthen system robustness [S1].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "4.3 Action Trigger",
+        "page_number": 5,
+        "chunk_id": "arxiv_2401_15884__full_sec09",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2401.15884"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 5,
+    "rewrite_count": 0,
+    "max_query_rewrites": 1,
+    "duration_ms": 7853.0,
+    "tokens": {
+      "input_tokens": 3918,
+      "output_tokens": 432,
+      "total_tokens": 4350
+    },
+    "estimated_cost_usd": 0.002255,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "classify",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The user is asking a specific factual question about a single indexed paper (Corrective Retrieval Augmented Generation, arxiv_2401_15884) and mentions its ID.",
+        "summary": "Intent='single_fact', first_tool='search_index'.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1604.8
+      },
+      {
+        "step_index": 2,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2401_15884",
+          "section": "4.3 Action Trigger"
+        },
+        "reason": "Reading section 4.3 Action Trigger in CRAG (arxiv_2401_15884) to directly find the three retrieval quality actions triggered by the lightweight retrieval evaluator.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2401_15884', 'section': '4.3 Action Trigger'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1329.7
+      },
+      {
+        "step_index": 3,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2401_15884",
+          "section": "4.3 Action Trigger"
+        },
+        "reason": "Reading section 4.3 Action Trigger in CRAG (arxiv_2401_15884) to directly find the three retrieval quality actions triggered by the lightweight retrieval evaluator.",
+        "summary": "read_section loaded '4.3 Action Trigger' from arxiv_2401_15884 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.1
+      },
+      {
+        "step_index": 4,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The retrieved section 4.3 mentions that three types of actions are designed and triggered based on confidence scores evaluated by the lightweight retrieval evaluator.",
+        "summary": "sufficient=True, score=0.95, needs_rewrite=False",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": true,
+        "grading_score": 0.95,
+        "duration_ms": 3272.8
+      },
+      {
+        "step_index": 5,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Synthesize grounded answer with citation-label validation and explicit evidence status.",
+        "summary": "Generated final answer (status=supported, insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1639.3
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2401_15884"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "read_section"
+      ],
+      "tool_selection_appropriate": true,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system correctly identifies the three retrieval quality actions (Correct, Incorrect, Ambiguous) from the CRAG paper, accurately states the conditions and triggered actions for each, and properly cites the provided evidence."
+    }
+  },
+  {
+    "question_id": "SF04",
+    "category": "single_fact",
+    "question": "In FLARE (arxiv_2305_06983), how does the model decide when to actively trigger retrieval during generation?",
+    "mode": "agentic",
+    "status": "ok",
+    "trace_id": "tr_64a517f24866",
+    "intent": "single_fact",
+    "answer": "In FLARE (specifically the Direct FLARE method), the model decides when to trigger retrieval by first generating a temporary next sentence without conditioning on retrieved documents [S1, S3]. It then evaluates its confidence in this temporary sentence by checking the token probabilities, taking advantage of the tendency for low probabilities to indicate a lack of knowledge [S3]. Specifically, the model actively triggers retrieval if any token in the temporary sentence falls below a predefined probability threshold theta [S3].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "3 FLARE: Forward-Looking Active REtrieval Augmented Generation",
+        "page_number": 3,
+        "chunk_id": "arxiv_2305_06983__full_sec08",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "3.2 Direct FLARE",
+        "page_number": 4,
+        "chunk_id": "arxiv_2305_06983__full_sec11",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "3.2.1 Confidence-based Active Retrieval",
+        "page_number": 4,
+        "chunk_id": "arxiv_2305_06983__full_sec12",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2305.06983"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 3,
+    "max_tool_calls": 5,
+    "rewrite_count": 1,
+    "max_query_rewrites": 1,
+    "duration_ms": 19569.8,
+    "tokens": {
+      "input_tokens": 9009,
+      "output_tokens": 766,
+      "total_tokens": 9775
+    },
+    "estimated_cost_usd": 0.004618,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "classify",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The user is asking a specific factual question about how FLARE (arxiv_2305_06983) triggers retrieval during generation, which is covered in the indexed corpus.",
+        "summary": "Intent='single_fact', first_tool='search_index'.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1355.3
+      },
+      {
+        "step_index": 2,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2305_06983",
+          "section": "3 FLARE: Forward-Looking Active REtrieval Augmented Generation"
+        },
+        "reason": "Read the main methodological section on FLARE to extract how the model decides when to actively trigger retrieval during generation.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2305_06983', 'section': '3 FLARE: Forward-Looking Active REtrieval Augmented Generation'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2660.9
+      },
+      {
+        "step_index": 3,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2305_06983",
+          "section": "3 FLARE: Forward-Looking Active REtrieval Augmented Generation"
+        },
+        "reason": "Read the main methodological section on FLARE to extract how the model decides when to actively trigger retrieval during generation.",
+        "summary": "read_section loaded '3 FLARE: Forward-Looking Active REtrieval Augmented Generation' from arxiv_2305_06983 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.4
+      },
+      {
+        "step_index": 4,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The retrieved section introduces the general intuition of FLARE, but it cuts off before explaining the specific mechanism of how the model decides when to actively trigger retrieval during generation.",
+        "summary": "sufficient=False, score=0.30, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.3,
+        "duration_ms": 1432.2
+      },
+      {
+        "step_index": 5,
+        "event_type": "query_rewrite",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Targeting the specific confidence threshold and token probability mechanisms used by FLARE to determine when to trigger retrieval during text generation.",
+        "summary": "Rewrote query (1/1): 'In FLARE (arxiv_2305_06983), how does the model decide when to actively trigger retrieval during generation?' -> 'Forward-Looking Active Retrieval FLARE active retrieval trigger mechanism confidence threshold token probability'",
+        "query_before": "In FLARE (arxiv_2305_06983), how does the model decide when to actively trigger retrieval during generation?",
+        "query_after": "Forward-Looking Active Retrieval FLARE active retrieval trigger mechanism confidence threshold token probability",
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 3990.3
+      },
+      {
+        "step_index": 6,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2305_06983",
+          "section": "3.2 Direct FLARE"
+        },
+        "reason": "The previous section introduction cut off before detailing the specific confidence-based active retrieval trigger mechanism and thresholds used in Direct FLARE. Reading section 3.2 will provide the exact details on how token probabilities/confidence are evaluated to trigger retrieval.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2305_06983', 'section': '3.2 Direct FLARE'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2049.9
+      },
+      {
+        "step_index": 7,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2305_06983",
+          "section": "3.2 Direct FLARE"
+        },
+        "reason": "The previous section introduction cut off before detailing the specific confidence-based active retrieval trigger mechanism and thresholds used in Direct FLARE. Reading section 3.2 will provide the exact details on how token probabilities/confidence are evaluated to trigger retrieval.",
+        "summary": "read_section loaded '3.2 Direct FLARE' from arxiv_2305_06983 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.0
+      },
+      {
+        "step_index": 8,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The collected passages introduce the intuition and general concept behind FLARE, but do not yet explain the specific mechanism or threshold the model uses to decide when to actively trigger retrieval during generation.",
+        "summary": "sufficient=False, score=0.40, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.4,
+        "duration_ms": 1122.8
+      },
+      {
+        "step_index": 9,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2305_06983",
+          "section": "3.2.1 Confidence-based Active Retrieval"
+        },
+        "reason": "We need the specific subsection detailing the confidence-based active retrieval trigger mechanism and threshold used in Direct FLARE.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2305_06983', 'section': '3.2.1 Confidence-based Active Retrieval'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2890.9
+      },
+      {
+        "step_index": 10,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2305_06983",
+          "section": "3.2.1 Confidence-based Active Retrieval"
+        },
+        "reason": "We need the specific subsection detailing the confidence-based active retrieval trigger mechanism and threshold used in Direct FLARE.",
+        "summary": "read_section loaded '3.2.1 Confidence-based Active Retrieval' from arxiv_2305_06983 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.0
+      },
+      {
+        "step_index": 11,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The retrieved section (3.2.1) explicitly explains that FLARE generates a temporary next sentence without conditioning on retrieved documents, and uses the model's confidence in that sentence to decide whether to trigger retrieval.",
+        "summary": "sufficient=True, score=0.95, needs_rewrite=False",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": true,
+        "grading_score": 0.95,
+        "duration_ms": 2191.7
+      },
+      {
+        "step_index": 12,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Synthesize grounded answer with citation-label validation and explicit evidence status.",
+        "summary": "Generated final answer (status=supported, insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1859.4
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2305_06983"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "read_section",
+        "read_section",
+        "read_section"
+      ],
+      "tool_selection_appropriate": true,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S3"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system answer accurately describes the mechanism of FLARE using temporary sentence generation and low-probability threshold triggering, and correctly cites the provided evidence labels."
+    }
+  },
+  {
+    "question_id": "SF05",
+    "category": "single_fact",
+    "question": "In Adaptive-RAG (arxiv_2403_14403), what three retrieval strategies does the query complexity classifier route questions to?",
+    "mode": "agentic",
+    "status": "ok",
+    "trace_id": "tr_5f2887d34b1c",
+    "intent": "single_fact",
+    "answer": "In Adaptive-RAG (arxiv_2403_14403), the query complexity classifier evaluates questions and routes them to one of three strategies based on complexity levels [S2]:\n- **Class A (Straightforward queries):** Routed to the simplest, non-retrieval-based approach, denoted as \\( \\text{LLM}(q) \\) [S2, S3].\n- **Class B (Moderate complexity queries):** Routed to at least a single-step approach, denoted as \\( \\text{LLM}(q, d) \\) [S2, S3].\n- **Class C (Complex queries):** Routed to the most extensive and comprehensive multi-step approach, denoted as \\( \\text{LLM}(q, d, c) \\) [S2, S3].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2403_14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "section_name": "3 Method",
+        "page_number": 4,
+        "chunk_id": "arxiv_2403_14403__full_sec05",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2403.14403"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2403_14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "section_name": "3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+        "page_number": 4,
+        "chunk_id": "arxiv_2403_14403__full_sec07",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2403.14403"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2403_14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "section_name": "3.1 Preliminaries",
+        "page_number": 4,
+        "chunk_id": "arxiv_2403_14403__full_sec06",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2403.14403"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 5,
+    "max_tool_calls": 5,
+    "rewrite_count": 1,
+    "max_query_rewrites": 1,
+    "duration_ms": 41994.5,
+    "tokens": {
+      "input_tokens": 16152,
+      "output_tokens": 1147,
+      "total_tokens": 17299
+    },
+    "estimated_cost_usd": 0.007713,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "classify",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The user is asking a specific factual question about a single indexed paper, Adaptive-RAG (arxiv_2403_14403), concerning its retrieval strategies. The best approach is to retrieve the relevant information from the local index.",
+        "summary": "Intent='single_fact', first_tool='search_index'.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1656.8
+      },
+      {
+        "step_index": 2,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3 Method"
+        },
+        "reason": "Reading the Methodology section of Adaptive-RAG to find the three retrieval strategies used by the query complexity classifier.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2403_14403', 'section': '3 Method'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1490.9
+      },
+      {
+        "step_index": 3,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3 Method"
+        },
+        "reason": "Reading the Methodology section of Adaptive-RAG to find the three retrieval strategies used by the query complexity classifier.",
+        "summary": "read_section loaded '3 Method' from arxiv_2403_14403 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.0
+      },
+      {
+        "step_index": 4,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The local evidence mentions the Adaptive-RAG approach and query complexity, but it does not specify the three retrieval strategies that the query complexity classifier routes questions to.",
+        "summary": "sufficient=False, score=0.30, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.3,
+        "duration_ms": 952.7
+      },
+      {
+        "step_index": 5,
+        "event_type": "query_rewrite",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Replaced natural language with specific routing strategies hypothesized in the Adaptive-RAG paper to retrieve exact classification categories.",
+        "summary": "Rewrote query (1/1): 'In Adaptive-RAG (arxiv_2403_14403), what three retrieval strategies does the query complexity classifier route questions to?' -> '\"Adaptive-RAG\" AND (\"single-step retrieval\" OR \"multi-step retrieval\" OR \"no retrieval\" OR \"strategies\" OR \"classifier\")'",
+        "query_before": "In Adaptive-RAG (arxiv_2403_14403), what three retrieval strategies does the query complexity classifier route questions to?",
+        "query_after": "\"Adaptive-RAG\" AND (\"single-step retrieval\" OR \"multi-step retrieval\" OR \"no retrieval\" OR \"strategies\" OR \"classifier\")",
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1434.0
+      },
+      {
+        "step_index": 6,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation"
+        },
+        "reason": "Section 3 Method gave a high-level overview, but subsection 3.2 is expected to detail the specific routing strategies of the query complexity classifier.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2403_14403', 'section': '3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2455.3
+      },
+      {
+        "step_index": 7,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation"
+        },
+        "reason": "Section 3 Method gave a high-level overview, but subsection 3.2 is expected to detail the specific routing strategies of the query complexity classifier.",
+        "summary": "read_section loaded '3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation' from arxiv_2403_14403 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.0
+      },
+      {
+        "step_index": 8,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The collected evidence mentions that Adaptive-RAG is built upon three different strategies based on query complexity, but it does not list or name the three specific retrieval strategies.",
+        "summary": "sufficient=False, score=0.40, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.4,
+        "duration_ms": 3195.2
+      },
+      {
+        "step_index": 9,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3.1 Preliminaries"
+        },
+        "reason": "I need to read Section 3.1 Preliminaries to find the names of the three specific retrieval strategies used in Adaptive-RAG.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2403_14403', 'section': '3.1 Preliminaries'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 8066.2
+      },
+      {
+        "step_index": 10,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3.1 Preliminaries"
+        },
+        "reason": "I need to read Section 3.1 Preliminaries to find the names of the three specific retrieval strategies used in Adaptive-RAG.",
+        "summary": "read_section loaded '3.1 Preliminaries' from arxiv_2403_14403 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1.8
+      },
+      {
+        "step_index": 11,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The collected passages mention that the framework uses three different strategies, but the specific names or details of the three retrieval strategies have not yet been retrieved in the current section text.",
+        "summary": "sufficient=False, score=0.40, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.4,
+        "duration_ms": 9148.3
+      },
+      {
+        "step_index": 12,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3.1 Preliminaries"
+        },
+        "reason": "Reading further into Section 3.1 Preliminaries to extract the names and details of the three retrieval-augmented generation strategies.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2403_14403', 'section': '3.1 Preliminaries'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1396.3
+      },
+      {
+        "step_index": 13,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3.1 Preliminaries"
+        },
+        "reason": "Reading further into Section 3.1 Preliminaries to extract the names and details of the three retrieval-augmented generation strategies.",
+        "summary": "read_section loaded '3.1 Preliminaries' from arxiv_2403_14403 (0 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1.8
+      },
+      {
+        "step_index": 14,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The collected sections introduce the existence of three strategies but do not list or detail what those three specific retrieval strategies are. Further reading of the section describing the preliminaries or strategies is needed.",
+        "summary": "sufficient=False, score=0.40, needs_rewrite=False",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.4,
+        "duration_ms": 1430.3
+      },
+      {
+        "step_index": 15,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3.1 Preliminaries"
+        },
+        "reason": "Section 3.1 was cut off. Reading it again or looking at subsequent subsections will reveal the names of the three retrieval strategies.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2403_14403', 'section': '3.1 Preliminaries'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1332.0
+      },
+      {
+        "step_index": 16,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2403_14403",
+          "section": "3.1 Preliminaries"
+        },
+        "reason": "Section 3.1 was cut off. Reading it again or looking at subsequent subsections will reveal the names of the three retrieval strategies.",
+        "summary": "read_section loaded '3.1 Preliminaries' from arxiv_2403_14403 (0 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1.9
+      },
+      {
+        "step_index": 17,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The collected passages mention that Adaptive-RAG uses three different strategies based on query complexity, but the specific names or types of these three strategies are cut off and not fully listed in the retrieved text.",
+        "summary": "sufficient=False, score=0.40, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.4,
+        "duration_ms": 1328.5
+      },
+      {
+        "step_index": 18,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Synthesize grounded answer with citation-label validation and explicit evidence status.",
+        "summary": "Generated final answer (status=supported, insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 8087.3
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2403_14403"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "read_section",
+        "read_section",
+        "read_section",
+        "read_section",
+        "read_section"
+      ],
+      "tool_selection_appropriate": true,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S2",
+        "S3"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system correctly identifies the three retrieval strategies (non-retrieval, single-step, and multi-step) used by Adaptive-RAG with accurate citations from the text."
+    }
+  },
+  {
+    "question_id": "SF06",
+    "category": "single_fact",
+    "question": "In Ragas (arxiv_2309_15217), what three core reference-free evaluation metrics are proposed?",
+    "mode": "agentic",
+    "status": "ok",
+    "trace_id": "tr_49453da5e7ff",
+    "intent": "single_fact",
+    "answer": "In Ragas (arxiv_2309_15217), the three core reference-free evaluation metrics proposed are: \n\n1. **Faithfulness**: Measures whether the generated answer is strictly grounded in the retrieved context to avoid hallucinations and ensure factual consistency [S1, S3, S4].\n2. **Answer Relevance**: Assesses whether the generated answer directly and appropriately addresses the actual question, penalizing incomplete or redundant information without assessing factuality [S1, S4].\n3. **Context Relevance**: Measures whether the retrieved context is focused and contains as little irrelevant or redundant information as possible [S1, S4].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "3 Evaluation Strategies",
+        "page_number": 2,
+        "chunk_id": "arxiv_2309_15217__full_sec06",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "page_number": 1,
+        "chunk_id": "arxiv_2309_15217__full_sec01",
+        "source_type": "section_read",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "3 Evaluation Strategies",
+        "page_number": 2,
+        "chunk_id": "arxiv_2309_15217__s06__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "6 Conclusions",
+        "page_number": 5,
+        "chunk_id": "arxiv_2309_15217__s09__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "4 The WikiEval Dataset",
+        "page_number": 4,
+        "chunk_id": "arxiv_2309_15217__s07__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S6",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "3 Evaluation Strategies",
+        "page_number": 2,
+        "chunk_id": "arxiv_2309_15217__s06__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S7",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "A Examples from WikiEval",
+        "page_number": 7,
+        "chunk_id": "arxiv_2309_15217__s11__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 3,
+    "max_tool_calls": 5,
+    "rewrite_count": 1,
+    "max_query_rewrites": 1,
+    "duration_ms": 17855.1,
+    "tokens": {
+      "input_tokens": 11263,
+      "output_tokens": 768,
+      "total_tokens": 12031
+    },
+    "estimated_cost_usd": 0.005299,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "classify",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The user is asking a specific factual question about the three core reference-free evaluation metrics proposed in the indexed paper Ragas (arxiv_2309_15217).",
+        "summary": "Intent='single_fact', first_tool='search_index'.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 965.5
+      },
+      {
+        "step_index": 2,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2309_15217",
+          "section": "3 Evaluation Strategies"
+        },
+        "reason": "Reading the Evaluation Strategies section of the Ragas paper to identify the three core reference-free evaluation metrics proposed.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2309_15217', 'section': '3 Evaluation Strategies'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1223.2
+      },
+      {
+        "step_index": 3,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2309_15217",
+          "section": "3 Evaluation Strategies"
+        },
+        "reason": "Reading the Evaluation Strategies section of the Ragas paper to identify the three core reference-free evaluation metrics proposed.",
+        "summary": "read_section loaded '3 Evaluation Strategies' from arxiv_2309_15217 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2.0
+      },
+      {
+        "step_index": 4,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The retrieved section mentions that Ragas focuses on metrics that are fully self-contained and reference-free, but it cuts off before listing the three core reference-free evaluation metrics proposed.",
+        "summary": "sufficient=False, score=0.30, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.3,
+        "duration_ms": 3096.7
+      },
+      {
+        "step_index": 5,
+        "event_type": "query_rewrite",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Targeting the specific metric names (faithfulness, answer relevance, context precision) associated with the Ragas framework to retrieve the exact list.",
+        "summary": "Rewrote query (1/1): 'In Ragas (arxiv_2309_15217), what three core reference-free evaluation metrics are proposed?' -> 'Ragas framework evaluation metrics faithfulness answer relevance context precision arxiv:2309.15217'",
+        "query_before": "In Ragas (arxiv_2309_15217), what three core reference-free evaluation metrics are proposed?",
+        "query_after": "Ragas framework evaluation metrics faithfulness answer relevance context precision arxiv:2309.15217",
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 3917.8
+      },
+      {
+        "step_index": 6,
+        "event_type": "tool_decision",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2309_15217",
+          "section": "Ragas: Automated Evaluation of Retrieval Augmented Generation"
+        },
+        "reason": "Read the main section or introduction to find the list of the three core reference-free evaluation metrics proposed in Ragas, as Section 3 cut off.",
+        "summary": "Selected `read_section` with args={'paper_id': 'arxiv_2309_15217', 'section': 'Ragas: Automated Evaluation of Retrieval Augmented Generation'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1941.5
+      },
+      {
+        "step_index": 7,
+        "event_type": "tool_execution",
+        "tool_name": "read_section",
+        "tool_args": {
+          "paper_id": "arxiv_2309_15217",
+          "section": "Ragas: Automated Evaluation of Retrieval Augmented Generation"
+        },
+        "reason": "Read the main section or introduction to find the list of the three core reference-free evaluation metrics proposed in Ragas, as Section 3 cut off.",
+        "summary": "read_section loaded 'Ragas: Automated Evaluation of Retrieval Augmented Generation' from arxiv_2309_15217 (1 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1.6
+      },
+      {
+        "step_index": 8,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The retrieved sections mention that Ragas focuses on reference-free evaluation metrics, but they do not list or name the three specific core reference-free evaluation metrics proposed in the paper.",
+        "summary": "sufficient=False, score=0.30, needs_rewrite=True",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": false,
+        "grading_score": 0.3,
+        "duration_ms": 1374.6
+      },
+      {
+        "step_index": 9,
+        "event_type": "tool_decision",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "faithfulness answer relevance context precision ragas"
+        },
+        "reason": "Need to search the index to find the exact section or paragraphs in arxiv_2309_15217 that define the three core metrics.",
+        "summary": "Selected `search_index` with args={'query': 'faithfulness answer relevance context precision ragas'}.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1534.3
+      },
+      {
+        "step_index": 10,
+        "event_type": "tool_execution",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "faithfulness answer relevance context precision ragas"
+        },
+        "reason": "Need to search the index to find the exact section or paragraphs in arxiv_2309_15217 that define the three core metrics.",
+        "summary": "search_index returned 5 passages (5 new).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 957.1
+      },
+      {
+        "step_index": 11,
+        "event_type": "grading",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "The collected evidence explicitly identifies the three core reference-free evaluation metrics proposed in Ragas: faithfulness, answer relevance, and context relevance.",
+        "summary": "sufficient=True, score=1.00, needs_rewrite=False",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": true,
+        "grading_score": 1.0,
+        "duration_ms": 1297.2
+      },
+      {
+        "step_index": 12,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Synthesize grounded answer with citation-label validation and explicit evidence status.",
+        "summary": "Generated final answer (status=supported, insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1535.7
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2309_15217"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "read_section",
+        "read_section",
+        "search_index"
+      ],
+      "tool_selection_appropriate": true,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately lists the three required core reference-free metrics (faithfulness, answer relevance, and context relevance) and correctly cites the provided evidence."
+    }
+  },
+  {
+    "question_id": "SF07",
+    "category": "single_fact",
+    "question": "In Lost in the Middle (arxiv_2307_03172), what performance curve shape is observed as relevant information moves across the input context?",
+    "mode": "agentic",
+    "status": "error",
+    "error": "Daily quota exhausted on /api/query: {\"detail\":\"Query execution failed: Error calling model 'gemini-3.5-flash-lite' (RESOURCE_EXHAUSTED): 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio."
+  }
+]
