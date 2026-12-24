@@ -1,0 +1,242 @@
+[
+  {
+    "question_id": "SF01",
+    "category": "single_fact",
+    "question": "In MemGPT (arxiv_2310_08560), what are the two primary memory types in its OS-inspired multi-level memory architecture?",
+    "expected_paper_ids": ["arxiv_2310_08560"],
+    "expected_evidence_hint": "Section 2: main context (analogous to RAM/prompt tokens) and external context (analogous to disk/out-of-context storage).",
+    "scoring_criteria": "Must name both main context and external context and distinguish in-context prompt tokens from out-of-context storage with valid citations."
+  },
+  {
+    "question_id": "SF02",
+    "category": "single_fact",
+    "question": "In Self-RAG (arxiv_2310_11511), what four types of reflection tokens are defined to critique retrieval and generation?",
+    "expected_paper_ids": ["arxiv_2310_11511"],
+    "expected_evidence_hint": "Section 3.1 / A.1: Retrieve (retrieval-on-demand), ISREL (relevance), ISSUP (supportedness), ISUSE (utility).",
+    "scoring_criteria": "Must accurately identify all four reflection token categories (Retrieve, ISREL, ISSUP, ISUSE) or their exact names/functions."
+  },
+  {
+    "question_id": "SF03",
+    "category": "single_fact",
+    "question": "In CRAG (arxiv_2401_15884), what three retrieval quality actions are triggered by the lightweight retrieval evaluator?",
+    "expected_paper_ids": ["arxiv_2401_15884"],
+    "expected_evidence_hint": "Section 4: Correct, Incorrect, and Ambiguous actions (knowledge refinement, web search, or combination).",
+    "scoring_criteria": "Must correctly list Correct, Incorrect, and Ambiguous and briefly state what action each triggers."
+  },
+  {
+    "question_id": "SF04",
+    "category": "single_fact",
+    "question": "In FLARE (arxiv_2305_06983), how does the model decide when to actively trigger retrieval during generation?",
+    "expected_paper_ids": ["arxiv_2305_06983"],
+    "expected_evidence_hint": "Section 3: generates a temporary next sentence and triggers retrieval if any token probability falls below a threshold.",
+    "scoring_criteria": "Must describe look-ahead/temporary next sentence generation and low-probability/low-confidence token triggering."
+  },
+  {
+    "question_id": "SF05",
+    "category": "single_fact",
+    "question": "In Adaptive-RAG (arxiv_2403_14403), what three retrieval strategies does the query complexity classifier route questions to?",
+    "expected_paper_ids": ["arxiv_2403_14403"],
+    "expected_evidence_hint": "Section 3: non-retrieval (no retrieval), single-step retrieval, and multi-step/iterative retrieval.",
+    "scoring_criteria": "Must name all three strategies: no retrieval, single-step RAG, and multi-step/iterative RAG."
+  },
+  {
+    "question_id": "SF06",
+    "category": "single_fact",
+    "question": "In Ragas (arxiv_2309_15217), what three core reference-free evaluation metrics are proposed?",
+    "expected_paper_ids": ["arxiv_2309_15217"],
+    "expected_evidence_hint": "Section 3: faithfulness, answer relevance, and context relevance.",
+    "scoring_criteria": "Must accurately list faithfulness, answer relevance, and context relevance."
+  },
+  {
+    "question_id": "SF07",
+    "category": "single_fact",
+    "question": "In Lost in the Middle (arxiv_2307_03172), what performance curve shape is observed as relevant information moves across the input context?",
+    "expected_paper_ids": ["arxiv_2307_03172"],
+    "expected_evidence_hint": "U-shaped curve: highest accuracy when relevant info is at the beginning or end, lowest in the middle.",
+    "scoring_criteria": "Must identify the U-shaped performance curve and explain beginning/end vs middle degradation."
+  },
+  {
+    "question_id": "SF08",
+    "category": "single_fact",
+    "question": "In Chain-of-Verification (arxiv_2309_11495), what are the four steps of the CoVe pipeline to reduce hallucinations?",
+    "expected_paper_ids": ["arxiv_2309_11495"],
+    "expected_evidence_hint": "1. Draft initial response, 2. Plan verification questions, 3. Answer verifications independently, 4. Generate final verified response.",
+    "scoring_criteria": "Must cover all four steps accurately with citations."
+  },
+  {
+    "question_id": "SF09",
+    "category": "single_fact",
+    "question": "In MetaGPT (arxiv_2308_00352), how do Standardized Operating Procedures (SOPs) coordinate multi-agent collaboration?",
+    "expected_paper_ids": ["arxiv_2308_00352"],
+    "expected_evidence_hint": "SOPs encode human workflow roles and structured intermediate outputs (PRDs, designs, tasks) in an assembly-line paradigm.",
+    "scoring_criteria": "Must mention encoding SOPs as prompts/workflows, role specialization, and structured intermediate artifacts."
+  },
+  {
+    "question_id": "SF10",
+    "category": "single_fact",
+    "question": "In LongMemEval (arxiv_2410_10813), what five core long-term memory abilities does the benchmark evaluate?",
+    "expected_paper_ids": ["arxiv_2410_10813"],
+    "expected_evidence_hint": "Information extraction, multi-session reasoning, temporal reasoning, knowledge updates, and abstention.",
+    "scoring_criteria": "Must name all five benchmarked memory abilities accurately."
+  },
+  {
+    "question_id": "CP01",
+    "category": "comparison",
+    "question": "Compare how Self-RAG (arxiv_2310_11511) and CRAG (arxiv_2401_15884) evaluate retrieval quality and decide what action to take when passages are weak or irrelevant.",
+    "expected_paper_ids": ["arxiv_2310_11511", "arxiv_2401_15884"],
+    "expected_evidence_hint": "Self-RAG uses internal reflection tokens generated by a fine-tuned LM critic; CRAG uses an external lightweight retrieval evaluator triggering Correct/Incorrect/Ambiguous actions including web search.",
+    "scoring_criteria": "Must cite both papers and contrast evaluation mechanism (internal critic tokens vs external evaluator) and corrective action."
+  },
+  {
+    "question_id": "CP02",
+    "category": "comparison",
+    "question": "How do Adaptive-RAG (arxiv_2403_14403) and FLARE (arxiv_2305_06983) differ in deciding when and how often to retrieve information?",
+    "expected_paper_ids": ["arxiv_2403_14403", "arxiv_2305_06983"],
+    "expected_evidence_hint": "Adaptive-RAG classifies query complexity BEFORE generation to pick 0/1/multi-step RAG; FLARE monitors token confidence DURING generation to retrieve actively as needed.",
+    "scoring_criteria": "Must cite both papers and clearly contrast pre-generation query complexity routing vs during-generation confidence-based retrieval."
+  },
+  {
+    "question_id": "CP03",
+    "category": "comparison",
+    "question": "Compare Ragas (arxiv_2309_15217) and ARES (arxiv_2311_09476) as automated RAG evaluation frameworks, including their use of judges and confidence bounds.",
+    "expected_paper_ids": ["arxiv_2309_15217", "arxiv_2311_09476"],
+    "expected_evidence_hint": "Ragas provides reference-free LLM metrics (faithfulness, answer/context relevance) without human labels; ARES trains lightweight fine-tuned judges on synthetic data and applies prediction-powered inference (PPI) with confidence intervals using a small human-annotated set.",
+    "scoring_criteria": "Must cite both papers and contrast zero-label reference-free LLM scoring vs synthetic-data judges + PPI statistical confidence bounds."
+  },
+  {
+    "question_id": "CP04",
+    "category": "comparison",
+    "question": "How do MemGPT (arxiv_2310_08560) and A-MEM (arxiv_2502_12110) differ in how they organize and update long-term agent memory?",
+    "expected_paper_ids": ["arxiv_2310_08560", "arxiv_2502_12110"],
+    "expected_evidence_hint": "MemGPT uses OS-inspired hierarchical memory paging (main/recall/archival context) controlled by self-directed function calls; A-MEM uses Zettelkasten-inspired dynamic interconnected memory notes that evolve and link automatically.",
+    "scoring_criteria": "Must cite both papers and accurately compare hierarchical paging vs dynamic Zettelkasten-style note linking/evolution."
+  },
+  {
+    "question_id": "CP05",
+    "category": "comparison",
+    "question": "Compare how ReAct (arxiv_2210_03629) and Reflexion (arxiv_2303_11366) use reasoning traces and feedback to improve agent performance.",
+    "expected_paper_ids": ["arxiv_2210_03629", "arxiv_2303_11366"],
+    "expected_evidence_hint": "ReAct interleaves reasoning traces and environment actions within a single trial; Reflexion adds verbal self-reflection across multiple trials stored in episodic memory to reinforce without weight updates.",
+    "scoring_criteria": "Must cite both papers and contrast intra-trial Thought-Action-Observation vs cross-trial verbal self-reflection with episodic memory."
+  },
+  {
+    "question_id": "CP06",
+    "category": "comparison",
+    "question": "Compare RAPTOR (arxiv_2401_18059) and GraphRAG (arxiv_2404_16130) in how they structure corpora for global or multi-level question answering.",
+    "expected_paper_ids": ["arxiv_2401_18059", "arxiv_2404_16130"],
+    "expected_evidence_hint": "RAPTOR builds a hierarchical tree via recursive clustering and summarization of embeddings; GraphRAG extracts an entity knowledge graph, detects communities, and builds hierarchical community summaries.",
+    "scoring_criteria": "Must cite both papers and contrast embedding-cluster summary trees vs entity-graph community summaries."
+  },
+  {
+    "question_id": "CP07",
+    "category": "comparison",
+    "question": "How do HippoRAG (arxiv_2405_14831) and MemoryBank (arxiv_2305_10250) differ in their memory design and biological or psychological inspiration?",
+    "expected_paper_ids": ["arxiv_2405_14831", "arxiv_2305_10250"],
+    "expected_evidence_hint": "HippoRAG is inspired by hippocampal indexing theory using knowledge graphs and Personalized PageRank for multi-hop retrieval; MemoryBank uses the Ebbinghaus forgetting curve to decay/reinforce long-term conversational memories.",
+    "scoring_criteria": "Must cite both papers and identify hippocampal indexing/Personalized PageRank vs Ebbinghaus forgetting curve."
+  },
+  {
+    "question_id": "CP08",
+    "category": "comparison",
+    "question": "Compare AutoGen (arxiv_2308_08155) and MetaGPT (arxiv_2308_00352) as multi-agent collaboration frameworks.",
+    "expected_paper_ids": ["arxiv_2308_08155", "arxiv_2308_00352"],
+    "expected_evidence_hint": "AutoGen models workflows via customizable conversable agents exchanging flexible multi-agent dialogues (incl. human/tool proxies); MetaGPT enforces structured SOPs and predefined roles producing standardized documents/artifacts.",
+    "scoring_criteria": "Must cite both papers and contrast flexible conversation-programming vs SOP-driven structured role collaboration."
+  },
+  {
+    "question_id": "CP09",
+    "category": "comparison",
+    "question": "Compare Toolformer (arxiv_2302_04761) and Gorilla (arxiv_2305_15334) in how they teach LLMs to invoke external tools or APIs accurately.",
+    "expected_paper_ids": ["arxiv_2302_04761", "arxiv_2305_15334"],
+    "expected_evidence_hint": "Toolformer uses self-supervised filtering based on loss reduction to learn when/how to insert API calls; Gorilla fine-tunes LLaMA with a retriever-aware pipeline over API documentation (APIBench) to reduce hallucinated API calls.",
+    "scoring_criteria": "Must cite both papers and contrast self-supervised loss-filtered API insertion vs retrieval-aware API documentation fine-tuning."
+  },
+  {
+    "question_id": "CP10",
+    "category": "comparison",
+    "question": "Compare FActScore (arxiv_2305_14251) and Chain-of-Verification (arxiv_2309_11495) in terms of whether they evaluate vs actively mitigate hallucinations.",
+    "expected_paper_ids": ["arxiv_2305_14251", "arxiv_2309_11495"],
+    "expected_evidence_hint": "FActScore is an evaluation metric decomposing long-form text into atomic facts verified against a knowledge source; CoVe is an inference-time generation method that drafts and independently answers verification questions to revise and reduce hallucinations.",
+    "scoring_criteria": "Must cite both papers and clearly contrast atomic-fact evaluation metric vs self-verification generation pipeline."
+  },
+  {
+    "question_id": "DV01",
+    "category": "discovery",
+    "question": "Find recent arXiv papers published in 2025 or 2026 on agentic RAG benchmarks and evaluation.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must search arXiv live and return genuine 2025/2026 papers about agentic RAG evaluation/benchmarks with real arXiv URLs.",
+    "scoring_criteria": "Requires search_arxiv; answers must cite legitimate external arXiv papers and not fabricate URLs or dates."
+  },
+  {
+    "question_id": "DV02",
+    "category": "discovery",
+    "question": "Discover recent arXiv work from 2025 or 2026 on GraphRAG optimization, indexing cost, or dynamic graph updates.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine 2025/2026 arXiv papers addressing GraphRAG efficiency, cost, or dynamic updates.",
+    "scoring_criteria": "Requires search_arxiv; legitimate external paper titles/URLs grounded in returned abstracts."
+  },
+  {
+    "question_id": "DV03",
+    "category": "discovery",
+    "question": "Find new arXiv papers on memory architectures or benchmarks for LLM agents published after March 2025.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine arXiv papers after March 2025 on LLM agent memory (beyond our latest indexed paper A-MEM from Feb 2025).",
+    "scoring_criteria": "Requires search_arxiv; must cite returned arXiv papers with real dates and URLs."
+  },
+  {
+    "question_id": "DV04",
+    "category": "discovery",
+    "question": "Search arXiv for recent research (2025–2026) on multimodal agentic RAG combining vision-language models with retrieval.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine arXiv papers on multimodal/vision-language agentic RAG with real URLs.",
+    "scoring_criteria": "Requires search_arxiv; answer accurately summarizes discovered abstracts."
+  },
+  {
+    "question_id": "DV05",
+    "category": "discovery",
+    "question": "Find recent arXiv papers on reinforcement learning (e.g., GRPO or RLVR) applied to training search or RAG agents.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine arXiv papers on RL-trained retrieval/search agents (e.g., Search-R1 style work).",
+    "scoring_criteria": "Requires search_arxiv; accurate summaries and legitimate arXiv links."
+  },
+  {
+    "question_id": "DV06",
+    "category": "discovery",
+    "question": "Discover recent arXiv papers on security, prompt injection, or corpus poisoning attacks against RAG systems.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine arXiv papers on RAG security, poisoning, or prompt injection defenses.",
+    "scoring_criteria": "Requires search_arxiv; grounded solely in discovered abstracts."
+  },
+  {
+    "question_id": "DV07",
+    "category": "discovery",
+    "question": "Find recent arXiv papers on Model Context Protocol (MCP) or standardized tool-use protocols for AI agents.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine arXiv papers discussing MCP or standardized agent tool protocols.",
+    "scoring_criteria": "Requires search_arxiv; accurate synthesis with real arXiv URLs."
+  },
+  {
+    "question_id": "DV08",
+    "category": "discovery",
+    "question": "Search arXiv for recent papers (2025–2026) on deep research agents or autonomous scientific literature review agents.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine 2025/2026 arXiv papers on deep research / literature review agents.",
+    "scoring_criteria": "Requires search_arxiv; legitimate external citations only."
+  },
+  {
+    "question_id": "DV09",
+    "category": "discovery",
+    "question": "Find recent arXiv papers comparing RAG versus long-context LLMs on accuracy, latency, or cost in 2025 or 2026.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine arXiv papers on RAG vs long-context trade-offs.",
+    "scoring_criteria": "Requires search_arxiv; faithful to returned abstracts and URLs."
+  },
+  {
+    "question_id": "DV10",
+    "category": "discovery",
+    "question": "Discover recent arXiv papers on citation faithfulness, attribution verification, or groundedness scoring for RAG systems.",
+    "expected_paper_ids": [],
+    "discovery_criteria": "Must discover genuine arXiv papers on citation faithfulness/attribution verification.",
+    "scoring_criteria": "Requires search_arxiv; legitimate arXiv URLs and grounded summary."
+  }
+]

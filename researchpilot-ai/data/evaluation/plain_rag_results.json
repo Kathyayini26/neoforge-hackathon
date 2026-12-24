@@ -1,0 +1,4141 @@
+[
+  {
+    "question_id": "SF01",
+    "category": "single_fact",
+    "question": "In MemGPT (arxiv_2310_08560), what are the two primary memory types in its OS-inspired multi-level memory architecture?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_e50736ae7e8d",
+    "intent": "baseline",
+    "answer": "In MemGPT, the two primary memory types in its OS-inspired multi-level memory architecture are the main context (analogous to main memory or RAM) and the external context (analogous to disk memory or disk storage) [S1].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2310_08560",
+        "paper_title": "MemGPT: Towards LLMs as Operating Systems",
+        "section_name": "2. MemGPT (MemoryGPT)",
+        "page_number": 2,
+        "chunk_id": "arxiv_2310_08560__s04__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.08560"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2310_08560",
+        "paper_title": "MemGPT: Towards LLMs as Operating Systems",
+        "section_name": "2.1. Main context (prompt tokens)",
+        "page_number": 2,
+        "chunk_id": "arxiv_2310_08560__s05__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.08560"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2310_08560",
+        "paper_title": "MemGPT: Towards LLMs as Operating Systems",
+        "section_name": "2.3. Function executor (handling of completion tokens)",
+        "page_number": 3,
+        "chunk_id": "arxiv_2310_08560__s08__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.08560"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2310_08560",
+        "paper_title": "MemGPT: Towards LLMs as Operating Systems",
+        "section_name": "1. Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2310_08560__s03__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.08560"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2310_08560",
+        "paper_title": "MemGPT: Towards LLMs as Operating Systems",
+        "section_name": "1. Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2310_08560__s03__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.08560"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 3096.2,
+    "tokens": {
+      "input_tokens": 1369,
+      "output_tokens": 79,
+      "total_tokens": 1448
+    },
+    "estimated_cost_usd": 0.000608,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In MemGPT (arxiv_2310_08560), what are the two primary memory types in its OS-inspired multi-level memory architecture?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1319.5
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1776.6
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2310_08560"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system correctly identified the two memory types (main context and external context), provided their OS analogies (RAM and disk storage), and appropriately cited the source."
+    }
+  },
+  {
+    "question_id": "SF02",
+    "category": "single_fact",
+    "question": "In Self-RAG (arxiv_2310_11511), what four types of reflection tokens are defined to critique retrieval and generation?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_f5e3d6860906",
+    "intent": "baseline",
+    "answer": "In Self-RAG, the four types of reflection tokens defined to critique retrieval and generation are: 1) Retrieval-on-demand (Retrieve), which determines whether factual grounding is required [S1]; 2) Relevant (ISREL), which indicates whether the retrieved knowledge is relevant to the input [S3]; 3) Supported (ISSUP), which judges how much information in the output is entailed or supported by the evidence [S3]; and 4) Useful (ISUSE), which assesses whether the response is a helpful and informative answer to the query [S3].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "A.1 REFLECTION TOKENS.",
+        "page_number": 17,
+        "chunk_id": "arxiv_2310_11511__s22__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "3.1 PROBLEM FORMALIZATION AND OVERVIEW",
+        "page_number": 3,
+        "chunk_id": "arxiv_2310_11511__s06__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "A.1 REFLECTION TOKENS.",
+        "page_number": 17,
+        "chunk_id": "arxiv_2310_11511__s22__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "3 SELF-RAG: LEARNING TO RETRIEVE, GENERATE AND CRITIQUE",
+        "page_number": 3,
+        "chunk_id": "arxiv_2310_11511__s05__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2310_11511__s03__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.11511"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2046.2,
+    "tokens": {
+      "input_tokens": 1452,
+      "output_tokens": 148,
+      "total_tokens": 1600
+    },
+    "estimated_cost_usd": 0.000806,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In Self-RAG (arxiv_2310_11511), what four types of reflection tokens are defined to critique retrieval and generation?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 849.0
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1197.1
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2310_11511"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S3"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately identifies all four reflection tokens (Retrieve, ISREL, ISSUP, ISUSE) along with their descriptions and correctly cites the provided evidence sources."
+    }
+  },
+  {
+    "question_id": "SF03",
+    "category": "single_fact",
+    "question": "In CRAG (arxiv_2401_15884), what three retrieval quality actions are triggered by the lightweight retrieval evaluator?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_b713f03cc6ea",
+    "intent": "baseline",
+    "answer": "In CRAG (arxiv_2401_15884), the lightweight retrieval evaluator quantifies the relevance score of retrieved documents into three confidence degrees that trigger the following three actions: Correct, Incorrect, and Ambiguous [S1, S2, S3].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "4.1 Overview of Model Inference",
+        "page_number": 3,
+        "chunk_id": "arxiv_2401_15884__s06__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "4.2 Retrieval Evaluator",
+        "page_number": 3,
+        "chunk_id": "arxiv_2401_15884__s07__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2401_15884__s03__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "4.3 Action Trigger",
+        "page_number": 5,
+        "chunk_id": "arxiv_2401_15884__s09__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "4.3 Action Trigger",
+        "page_number": 5,
+        "chunk_id": "arxiv_2401_15884__s09__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2188.1,
+    "tokens": {
+      "input_tokens": 1195,
+      "output_tokens": 86,
+      "total_tokens": 1281
+    },
+    "estimated_cost_usd": 0.000574,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In CRAG (arxiv_2401_15884), what three retrieval quality actions are triggered by the lightweight retrieval evaluator?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 824.9
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1363.1
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2401_15884"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 1,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 1,
+      "total_out_of_8": 6,
+      "pct": 75.0,
+      "rationale": "The system correctly identifies the three actions (Correct, Incorrect, Ambiguous) from the text, but misses briefly stating what action each triggers as required by the criteria."
+    }
+  },
+  {
+    "question_id": "SF04",
+    "category": "single_fact",
+    "question": "In FLARE (arxiv_2305_06983), how does the model decide when to actively trigger retrieval during generation?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_add4c07e84b8",
+    "intent": "baseline",
+    "answer": "In FLARE, the model decides when to actively trigger retrieval by monitoring its generation process and checking for uncertainty [S1, S3]. Specifically, FLARE iteratively generates a temporary next sentence and checks if it contains low-probability or uncertain tokens [S1, S2, S3]. If the generation confidence falls below a certain threshold (i.e., when uncertain or low-probability tokens are present), the retrieval system is activated to collect relevant documents [S1, S2, S3].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "3 FLARE: Forward-Looking Active REtrieval Augmented Generation",
+        "page_number": 3,
+        "chunk_id": "arxiv_2305_06983__s08__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2305_06983__s03__c006",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "C. Adaptive Retrieval",
+        "page_number": 11,
+        "chunk_id": "arxiv_2312_10997__s20__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "3.2 Direct FLARE",
+        "page_number": 4,
+        "chunk_id": "arxiv_2305_06983__s11__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "A FLARE Implementation Details",
+        "page_number": 14,
+        "chunk_id": "arxiv_2305_06983__s26__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 3378.6,
+    "tokens": {
+      "input_tokens": 1169,
+      "output_tokens": 131,
+      "total_tokens": 1300
+    },
+    "estimated_cost_usd": 0.000678,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In FLARE (arxiv_2305_06983), how does the model decide when to actively trigger retrieval during generation?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 822.0
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2556.5
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2305_06983",
+        "arxiv_2312_10997"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately describes FLARE's mechanism of generating a temporary next sentence and triggering retrieval based on low token probabilities, properly citing the retrieved text snippets."
+    }
+  },
+  {
+    "question_id": "SF05",
+    "category": "single_fact",
+    "question": "In Adaptive-RAG (arxiv_2403_14403), what three retrieval strategies does the query complexity classifier route questions to?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_8fc1db6bfcf3",
+    "intent": "baseline",
+    "answer": "In Adaptive-RAG, the query complexity classifier routes questions to three different strategies corresponding to three complexity levels: 'A' for straightforward queries answered by the LLM itself without retrieval (LLM(q)), 'B' for queries of moderate complexity requiring a single-step retrieval approach (LLM(q, d)), and 'C' for complex queries requiring the most extensive, comprehensive solution (LLM(q, d, c)) [S2, S5].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2403_14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "section_name": "3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+        "page_number": 4,
+        "chunk_id": "arxiv_2403_14403__s07__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2403.14403"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2403_14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "section_name": "3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+        "page_number": 4,
+        "chunk_id": "arxiv_2403_14403__s07__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2403.14403"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2403_14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "section_name": "3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+        "page_number": 4,
+        "chunk_id": "arxiv_2403_14403__s07__c006",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2403.14403"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2403_14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "section_name": "3 Method",
+        "page_number": 4,
+        "chunk_id": "arxiv_2403_14403__s05__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2403.14403"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2403_14403",
+        "paper_title": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+        "section_name": "3.2 Adaptive-RAG: Adaptive Retrieval-Augmented Generation",
+        "page_number": 4,
+        "chunk_id": "arxiv_2403_14403__s07__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2403.14403"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2571.0,
+    "tokens": {
+      "input_tokens": 1222,
+      "output_tokens": 125,
+      "total_tokens": 1347
+    },
+    "estimated_cost_usd": 0.000679,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In Adaptive-RAG (arxiv_2403_14403), what three retrieval strategies does the query complexity classifier route questions to?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1130.8
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1440.1
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2403_14403"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S2",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately identified all three retrieval strategies (no retrieval, single-step retrieval, and multi-step/iterative retrieval) described in the Adaptive-RAG paper and correctly cited the evidence."
+    }
+  },
+  {
+    "question_id": "SF06",
+    "category": "single_fact",
+    "question": "In Ragas (arxiv_2309_15217), what three core reference-free evaluation metrics are proposed?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_11c76e5fa8fa",
+    "intent": "baseline",
+    "answer": "In Ragas (arxiv_2309_15217), the three core reference-free evaluation metrics proposed are: (1) Faithfulness, which assesses whether the generated answer is grounded in the retrieved context [S1, S3]; (2) Answer Relevance, which assesses whether the generated answer addresses the actual question provided [S3, S4]; and (3) Context Relevance, which assesses whether the retrieved context is focused and contains minimal irrelevant information [S3, S4].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "3 Evaluation Strategies",
+        "page_number": 2,
+        "chunk_id": "arxiv_2309_15217__s06__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2309_15217__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "6 Conclusions",
+        "page_number": 5,
+        "chunk_id": "arxiv_2309_15217__s09__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "3 Evaluation Strategies",
+        "page_number": 2,
+        "chunk_id": "arxiv_2309_15217__s06__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2309_15217__s03__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2350.2,
+    "tokens": {
+      "input_tokens": 1316,
+      "output_tokens": 133,
+      "total_tokens": 1449
+    },
+    "estimated_cost_usd": 0.000727,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In Ragas (arxiv_2309_15217), what three core reference-free evaluation metrics are proposed?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 915.1
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1435.0
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2309_15217"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately lists the three core reference-free evaluation metrics (faithfulness, answer relevance, and context relevance) and correctly cites the provided evidence."
+    }
+  },
+  {
+    "question_id": "SF07",
+    "category": "single_fact",
+    "question": "In Lost in the Middle (arxiv_2307_03172), what performance curve shape is observed as relevant information moves across the input context?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_c8da752e96ba",
+    "intent": "baseline",
+    "answer": "As relevant information moves across the input context, a distinctive U-shaped performance curve is observed [S1, S4]. Model performance is highest when the relevant information is located at the very beginning (demonstrating primacy bias) or the very end of the context (demonstrating recency bias), and significantly degrades when the information is placed in the middle of the input context [S1, S2, S4].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2307_03172",
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2307_03172__s03__c005",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2307.03172"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2307_03172",
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "section_name": "2.3 Results and Discussion",
+        "page_number": 5,
+        "chunk_id": "arxiv_2307_03172__s08__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2307.03172"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2307_03172",
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "section_name": "3.2 Results and Discussion",
+        "page_number": 6,
+        "chunk_id": "arxiv_2307_03172__s11__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2307.03172"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2307_03172",
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2307_03172__s03__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2307.03172"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2307_03172",
+        "paper_title": "Lost in the Middle: How Language Models Use Long Contexts",
+        "section_name": "4.3 Effect of Instruction Fine-Tuning",
+        "page_number": 8,
+        "chunk_id": "arxiv_2307_03172__s15__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2307.03172"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2343.2,
+    "tokens": {
+      "input_tokens": 1356,
+      "output_tokens": 115,
+      "total_tokens": 1471
+    },
+    "estimated_cost_usd": 0.000694,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In Lost in the Middle (arxiv_2307_03172), what performance curve shape is observed as relevant information moves across the input context?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 930.7
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1412.4
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2307_03172"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S4"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately identifies the U-shaped performance curve, explains both beginning/end (primacy/recency) vs middle degradation, and properly cites the returned evidence."
+    }
+  },
+  {
+    "question_id": "SF08",
+    "category": "single_fact",
+    "question": "In Chain-of-Verification (arxiv_2309_11495), what are the four steps of the CoVe pipeline to reduce hallucinations?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_af99168f74c1",
+    "intent": "baseline",
+    "answer": "In Chain-of-Verification (CoVe), the four core steps to reduce hallucinations are: (1) Generate Baseline Response, where the LLM generates a response given a query [S1]; (2) Plan Verifications, where the model generates a list of verification questions to self-analyze potential mistakes in the original response [S1]; (3) Execute Verifications, where each verification question is answered to check for inconsistencies or mistakes [S1]; and (4) Generate Final Verified Response, where a revised response is generated incorporating the verification results [S5].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "3 CHAIN-OF-VERIFICATION",
+        "page_number": 3,
+        "chunk_id": "arxiv_2309_11495__s05__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2309_11495__s03__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "ABSTRACT",
+        "page_number": 1,
+        "chunk_id": "arxiv_2309_11495__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "3.3 EXECUTE VERIFICATIONS",
+        "page_number": 4,
+        "chunk_id": "arxiv_2309_11495__s08__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "3 CHAIN-OF-VERIFICATION",
+        "page_number": 3,
+        "chunk_id": "arxiv_2309_11495__s05__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2527.9,
+    "tokens": {
+      "input_tokens": 1407,
+      "output_tokens": 145,
+      "total_tokens": 1552
+    },
+    "estimated_cost_usd": 0.000785,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In Chain-of-Verification (arxiv_2309_11495), what are the four steps of the CoVe pipeline to reduce hallucinations?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 926.1
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1601.7
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2309_11495"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately identifies and describes all four steps of the CoVe pipeline using the provided evidence and correctly cites the source labels."
+    }
+  },
+  {
+    "question_id": "SF09",
+    "category": "single_fact",
+    "question": "In MetaGPT (arxiv_2308_00352), how do Standardized Operating Procedures (SOPs) coordinate multi-agent collaboration?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_d77881e18be2",
+    "intent": "baseline",
+    "answer": "In MetaGPT, Standardized Operating Procedures (SOPs) coordinate multi-agent collaboration by supporting task decomposition, effective coordination, outlining team member responsibilities, and establishing standards for intermediate outputs [S1]. SOPs are encoded into prompt sequences to create streamlined workflows using an assembly line paradigm, assigning diverse roles to agents to break complex tasks down into subtasks [S4]. Specifically, SOPs enable agents to work in a sequential manner [S2]. For example, in software development, the Product Manager analyzes requirements to create a standardized Product Requirements Document (PRD), which is passed to the Architect for system design, forwarded to the Project Manager for task distribution, executed by Engineers, and tested by QA Engineers [S1, S3]. Additionally, agents monitor the environment (the message pool) to spot important observations, where messages can directly trigger actions or help finish jobs [S2].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2308_00352__s03__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "3.1 AGENTS IN STANDARD OPERATING PROCEDURES",
+        "page_number": 4,
+        "chunk_id": "arxiv_2308_00352__s06__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "3.1 AGENTS IN STANDARD OPERATING PROCEDURES",
+        "page_number": 4,
+        "chunk_id": "arxiv_2308_00352__s06__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "ABSTRACT",
+        "page_number": 1,
+        "chunk_id": "arxiv_2308_00352__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "3 METAGPT: A META-PROGRAMMING FRAMEWORK",
+        "page_number": 4,
+        "chunk_id": "arxiv_2308_00352__s05__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 3461.9,
+    "tokens": {
+      "input_tokens": 1403,
+      "output_tokens": 209,
+      "total_tokens": 1612
+    },
+    "estimated_cost_usd": 0.000943,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In MetaGPT (arxiv_2308_00352), how do Standardized Operating Procedures (SOPs) coordinate multi-agent collaboration?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1587.1
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1874.7
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2308_00352"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system answer comprehensively explains how SOPs coordinate multi-agent collaboration in MetaGPT by covering prompt encoding, role specialization, structured intermediate artifacts (PRD, design, tasks), and the assembly-line paradigm, with correct citations to the provided paper."
+    }
+  },
+  {
+    "question_id": "SF10",
+    "category": "single_fact",
+    "question": "In LongMemEval (arxiv_2410_10813), what five core long-term memory abilities does the benchmark evaluate?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_0af1927aba5a",
+    "intent": "baseline",
+    "answer": "In LongMemEval (arxiv_2410_10813), the benchmark evaluates five core long-term memory abilities: (1) Information Extraction (IE), which is the ability to recall specific information from extensive interactive histories [S1]; (2) Multi-Session Reasoning (MR), which involves synthesizing information across multiple history sessions for complex questions involving aggregation and comparison [S1]; (3) Knowledge Updates (KU), which is the ability to recognize changes in a user's personal information and dynamically update knowledge over time [S1]; (4) Temporal Reasoning (TR), which demonstrates awareness of temporal aspects including explicit time mentions and timestamp metadata [S1]; and (5) Abstention (ABS), which evaluates whether the model can correctly abstain from answering false premise questions [S2, S3, S4].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2410_10813",
+        "paper_title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section_name": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+        "page_number": 4,
+        "chunk_id": "arxiv_2410_10813__s06__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2410.10813"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2410_10813",
+        "paper_title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2410_10813__s03__c005",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2410.10813"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2410_10813",
+        "paper_title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section_name": "ABSTRACT",
+        "page_number": 1,
+        "chunk_id": "arxiv_2410_10813__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2410.10813"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2410_10813",
+        "paper_title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section_name": "3.2 LONGMEMEVAL: BENCHMARK CURATION",
+        "page_number": 4,
+        "chunk_id": "arxiv_2410_10813__s06__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2410.10813"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2410_10813",
+        "paper_title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section_name": "6 CONCLUSION",
+        "page_number": 10,
+        "chunk_id": "arxiv_2410_10813__s17__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2410.10813"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2905.7,
+    "tokens": {
+      "input_tokens": 1501,
+      "output_tokens": 200,
+      "total_tokens": 1701
+    },
+    "estimated_cost_usd": 0.00095,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "In LongMemEval (arxiv_2410_10813), what five core long-term memory abilities does the benchmark evaluate?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1029.6
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1876.0
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2410_10813"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately identified all five core long-term memory abilities from LongMemEval and correctly grounded its claims using the provided evidence and citations."
+    }
+  },
+  {
+    "question_id": "CP01",
+    "category": "comparison",
+    "question": "Compare how Self-RAG (arxiv_2310_11511) and CRAG (arxiv_2401_15884) evaluate retrieval quality and decide what action to take when passages are weak or irrelevant.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_94aaf0e1250f",
+    "intent": "baseline",
+    "answer": "CRAG evaluates retrieval quality using a lightweight retrieval evaluator that assesses the overall relevance and reliability of retrieved documents for a query and estimates a confidence degree [S1, S3, S5]. Based on this confidence degree, CRAG triggers one of three actions: Correct (refining the documents into precise knowledge strips through decomposition, filtering, and recomposition), Incorrect (discarding the retrieved documents and resorting to large-scale web searches), or Ambiguous (which also integrates web searches as a strategic extension) [S1, S5]. In contrast, Self-RAG concurrently processes retrieved passages to evaluate their relevance [S2], and when passages are not relevant, it generates an \"ISREL=Irrelevant\" token indicating that the answers may not be factually grounded [S4].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2401_15884__s03__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2310_11511__s03__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "4.2 Retrieval Evaluator",
+        "page_number": 3,
+        "chunk_id": "arxiv_2401_15884__s07__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "C.1 ANALYSIS",
+        "page_number": 20,
+        "chunk_id": "arxiv_2310_11511__s28__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "4.1 Overview of Model Inference",
+        "page_number": 3,
+        "chunk_id": "arxiv_2401_15884__s06__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 6832.3,
+    "tokens": {
+      "input_tokens": 1278,
+      "output_tokens": 188,
+      "total_tokens": 1466
+    },
+    "estimated_cost_usd": 0.000853,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Compare how Self-RAG (arxiv_2310_11511) and CRAG (arxiv_2401_15884) evaluate retrieval quality and decide what action to take when passages are weak or irrelevant.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 925.5
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 5906.8
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2310_11511",
+        "arxiv_2401_15884"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately contrasts CRAG's external lightweight retrieval evaluator and actions with Self-RAG's internal reflection/critic token mechanism, citing the correct papers and sections throughout."
+    }
+  },
+  {
+    "question_id": "CP02",
+    "category": "comparison",
+    "question": "How do Adaptive-RAG (arxiv_2403_14403) and FLARE (arxiv_2305_06983) differ in deciding when and how often to retrieve information?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_485e5057de2a",
+    "intent": "baseline",
+    "answer": "Based on the provided passages, FLARE decides when and how often to retrieve information by iteratively generating a temporary next sentence and checking for uncertain or low-probability/low-confidence tokens [S1, S2, S4]. If such tokens are present, it uses the generated sentence as a query to retrieve relevant documents and then regenerates the next sentence [S1, S2, S4]. However, the provided passages do not contain any information about Adaptive-RAG (arxiv_2403_14403), making a full comparison between the two impossible [S1, S2, S3, S4, S5].",
+    "limitations": "The retrieved passages lack information regarding Adaptive-RAG (arxiv_2403_14403) and its specific mechanism for deciding when and how often to retrieve information. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "3 FLARE: Forward-Looking Active REtrieval Augmented Generation",
+        "page_number": 3,
+        "chunk_id": "arxiv_2305_06983__s08__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2305_06983__s03__c006",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "3.2 Direct FLARE",
+        "page_number": 4,
+        "chunk_id": "arxiv_2305_06983__s11__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2305_06983__s02__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "C. Adaptive Retrieval",
+        "page_number": 11,
+        "chunk_id": "arxiv_2312_10997__s20__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2756.0,
+    "tokens": {
+      "input_tokens": 1173,
+      "output_tokens": 201,
+      "total_tokens": 1374
+    },
+    "estimated_cost_usd": 0.000854,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "How do Adaptive-RAG (arxiv_2403_14403) and FLARE (arxiv_2305_06983) differ in deciding when and how often to retrieve information?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1333.7
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1422.2
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2305_06983",
+        "arxiv_2312_10997"
+      ],
+      "expected_paper_recall": 0.5,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": false,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "The system correctly identified that it lacked information on Adaptive-RAG because the local index only returned FLARE papers and a survey, adhering to the baseline constraint. However, since it failed to answer the comparison question due to missing local papers, factual correctness and completeness are scored 0, while evidence and citation grounding are 2 for truthfully reflecting its limitations."
+    }
+  },
+  {
+    "question_id": "CP03",
+    "category": "comparison",
+    "question": "Compare Ragas (arxiv_2309_15217) and ARES (arxiv_2311_09476) as automated RAG evaluation frameworks, including their use of judges and confidence bounds.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_1d75e33e7a3e",
+    "intent": "baseline",
+    "answer": "ARES provides a more accurate automated evaluation and ranking of RAG systems compared to RAGAS (version 0.0.18) [S1, S4]. Specifically, ARES averages a Kendall's tau 0.065 higher for context relevance and 0.132 higher for answer relevance than RAGAS [S4]. Regarding judges, ARES utilizes lightweight models fine-tuned against a contrastive learning objective (using DeBERTa-v3-Large as the pretrained basis) to perform three classification tasks: context relevance, answer faithfulness, and answer relevance [S1, S3]. In comparison, the retrieved passages do not detail the specific internal judge architecture of RAGAS beyond evaluating it against ARES. For confidence bounds, ARES uses prediction-powered inference (PPI) with a human preference validation set (using a 300-datapoint set in its main evaluation) to rectify model predictions and produce statistical confidence intervals for RAG system scoring [S1, S3, S5].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2311_09476",
+        "paper_title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "section_name": "5.1 ARES Ranking",
+        "page_number": 6,
+        "chunk_id": "arxiv_2311_09476__s14__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2311.09476"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2311_09476",
+        "paper_title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "section_name": "3.3 Ranking RAG Systems with Confidence Intervals",
+        "page_number": 4,
+        "chunk_id": "arxiv_2311_09476__s10__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2311.09476"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2311_09476",
+        "paper_title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "section_name": "Matei Zaharia",
+        "page_number": 1,
+        "chunk_id": "arxiv_2311_09476__s05__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2311.09476"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2311_09476",
+        "paper_title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "section_name": "5.1 ARES Ranking",
+        "page_number": 6,
+        "chunk_id": "arxiv_2311_09476__s14__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2311.09476"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2311_09476",
+        "paper_title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "section_name": "3 ARES",
+        "page_number": 3,
+        "chunk_id": "arxiv_2311_09476__s07__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2311.09476"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2499.6,
+    "tokens": {
+      "input_tokens": 1387,
+      "output_tokens": 243,
+      "total_tokens": 1630
+    },
+    "estimated_cost_usd": 0.001024,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Compare Ragas (arxiv_2309_15217) and ARES (arxiv_2311_09476) as automated RAG evaluation frameworks, including their use of judges and confidence bounds.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 894.2
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1605.4
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2311_09476"
+      ],
+      "expected_paper_recall": 0.5,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 1,
+      "completeness": 1,
+      "total_out_of_8": 6,
+      "pct": 75.0,
+      "rationale": "The system compares ARES and Ragas using the provided local evidence, correctly detailing ARES's fine-tuned judges and confidence bounds, but misses detailed evidence on Ragas's internal framework since only ARES papers were retrieved, leading to an incomplete contrast and a minor citation gap on Ragas."
+    }
+  },
+  {
+    "question_id": "CP04",
+    "category": "comparison",
+    "question": "How do MemGPT (arxiv_2310_08560) and A-MEM (arxiv_2502_12110) differ in how they organize and update long-term agent memory?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_acc0b89c5cce",
+    "intent": "baseline",
+    "answer": "The retrieved passages describe A-MEM as an agentic memory system inspired by the Zettelkasten method that dynamically organizes memories by generating comprehensive notes with structured attributes (such as contextual descriptions, keywords, and tags), automatically establishing links based on shared attributes and semantic similarities, and evolving existing historical memories when new experiences are integrated [S1, S2, S3, S4]. Regarding MemGPT, the passages only briefly note that it presents a virtual context management system inspired by operating systems' memory hierarchies, featuring a dual-tier structure consisting of a main context (like RAM) and an external context (like disk storage) [S5]. However, the passages do not provide enough detailed comparative evidence regarding how MemGPT organizes and updates its long-term memory to contrast it fully with A-MEM.",
+    "limitations": "The retrieved passages contain detailed information on A-MEM's organization and update mechanisms, but lack specific details on how MemGPT organizes and updates its long-term memory beyond its high-level dual-tier architecture description. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2502_12110__s03__c005",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2502_12110__s02__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2502_12110__s03__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2502_12110__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "A.1 Detailed Baselines Introduction",
+        "page_number": 14,
+        "chunk_id": "arxiv_2502_12110__s22__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 5095.6,
+    "tokens": {
+      "input_tokens": 1190,
+      "output_tokens": 234,
+      "total_tokens": 1424
+    },
+    "estimated_cost_usd": 0.000942,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "How do MemGPT (arxiv_2310_08560) and A-MEM (arxiv_2502_12110) differ in how they organize and update long-term agent memory?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 933.5
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 4162.0
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2502_12110"
+      ],
+      "expected_paper_recall": 0.5,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": false,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system honestly noted the limitations of the local RAG context regarding MemGPT while successfully leveraging the available evidence to contrast A-MEM's Zettelkasten-style notes with MemGPT's OS-inspired hierarchy."
+    }
+  },
+  {
+    "question_id": "CP05",
+    "category": "comparison",
+    "question": "Compare how ReAct (arxiv_2210_03629) and Reflexion (arxiv_2303_11366) use reasoning traces and feedback to improve agent performance.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_3e17332b7f22",
+    "intent": "baseline",
+    "answer": "ReAct uses chain-of-thought prompting to explicitly intertwine observations, actions, and thoughts, generating both reasoning traces and action plans alongside environment feedback and agent states as observations [S1, S2, S5]. Building on top of ReAct, Reflexion introduces an additional self-reflection or reflective step before reattempting subsequent trials [S1, S2, S5]. Reflexion converts environmental feedback (such as binary or scalar feedback, execution errors, pre-defined heuristics, or self-evaluation) into verbal feedback in the form of a textual summary, which serves as a semantic gradient signal to help the agent learn from prior failings and infer more intuitive future actions [S2, S3, S4, S5].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2308_10144",
+        "paper_title": "ExpeL: LLM Agents Are Experiential Learners",
+        "section_name": "3 Preliminaries",
+        "page_number": 2,
+        "chunk_id": "arxiv_2308_10144__s05__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.10144"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2305_16291",
+        "paper_title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+        "section_name": "B.2 Baselines",
+        "page_number": 38,
+        "chunk_id": "arxiv_2305_16291__s36__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.16291"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2303_11366",
+        "paper_title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2303_11366__s07__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2303.11366"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2303_11366",
+        "paper_title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2303_11366__s07__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2303.11366"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2305_16291",
+        "paper_title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+        "section_name": "3.2 Baselines",
+        "page_number": 6,
+        "chunk_id": "arxiv_2305_16291__s09__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.16291"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 3128.2,
+    "tokens": {
+      "input_tokens": 1327,
+      "output_tokens": 179,
+      "total_tokens": 1506
+    },
+    "estimated_cost_usd": 0.000846,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Compare how ReAct (arxiv_2210_03629) and Reflexion (arxiv_2303_11366) use reasoning traces and feedback to improve agent performance.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1010.7
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 2117.4
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2303_11366",
+        "arxiv_2305_16291",
+        "arxiv_2308_10144"
+      ],
+      "expected_paper_recall": 0.5,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 1,
+      "completeness": 1,
+      "total_out_of_8": 6,
+      "pct": 75.0,
+      "rationale": "The system correctly explains the mechanisms of ReAct and Reflexion using the provided evidence, but it misses citing the first paper ID (arxiv_2210_03629) directly in the text since that specific paper was not present in the local index retrieval set."
+    }
+  },
+  {
+    "question_id": "CP06",
+    "category": "comparison",
+    "question": "Compare RAPTOR (arxiv_2401_18059) and GraphRAG (arxiv_2404_16130) in how they structure corpora for global or multi-level question answering.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_4216ae61c802",
+    "intent": "baseline",
+    "answer": "RAPTOR structures a corpus by recursively clustering text chunks based on vector embeddings and generating text summaries of those clusters, constructing a bottom-up tree structure with differing levels of abstraction and summarization [S1, S2, S5]. This allows the system to capture both high-level and low-level details [S1], and retrieve nodes from different layers to answer questions at varying levels of granularity [S3]. However, the retrieved passages do not contain any information regarding GraphRAG (arxiv_2404_16130) or how it structures corpora.",
+    "limitations": "The retrieved passages provide details only for RAPTOR (arxiv_2401_18059) and do not contain any information about GraphRAG (arxiv_2404_16130) to perform a comparison. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2401_18059",
+        "paper_title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2401_18059__s03__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.18059"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2401_18059",
+        "paper_title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+        "section_name": "3 METHODS",
+        "page_number": 3,
+        "chunk_id": "arxiv_2401_18059__s05__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.18059"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2401_18059",
+        "paper_title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+        "section_name": "3 METHODS",
+        "page_number": 3,
+        "chunk_id": "arxiv_2401_18059__s05__c016",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.18059"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2401_18059",
+        "paper_title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2401_18059__s03__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.18059"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2401_18059",
+        "paper_title": "RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval",
+        "section_name": "ABSTRACT",
+        "page_number": 1,
+        "chunk_id": "arxiv_2401_18059__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.18059"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2376.3,
+    "tokens": {
+      "input_tokens": 1213,
+      "output_tokens": 198,
+      "total_tokens": 1411
+    },
+    "estimated_cost_usd": 0.000859,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Compare RAPTOR (arxiv_2401_18059) and GraphRAG (arxiv_2404_16130) in how they structure corpora for global or multi-level question answering.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1022.2
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1354.0
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2401_18059"
+      ],
+      "expected_paper_recall": 0.5,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": false,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 1,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 1,
+      "total_out_of_8": 6,
+      "pct": 75.0,
+      "rationale": "The system correctly explains RAPTOR using the provided local papers but correctly notes that GraphRAG is missing from the local corpus since it is a plain_rag baseline. Because it cannot fulfill the comparison task fully due to missing evidence, completeness and factual correctness are partially docked according to discovery rules."
+    }
+  },
+  {
+    "question_id": "CP07",
+    "category": "comparison",
+    "question": "How do HippoRAG (arxiv_2405_14831) and MemoryBank (arxiv_2305_10250) differ in their memory design and biological or psychological inspiration?",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_72088e6fc870",
+    "intent": "baseline",
+    "answer": "MemoryBank and HippoRAG differ in their specific memory designs and biological or psychological inspirations. MemoryBank is inspired by the Ebbinghaus Forgetting Curve theory, a psychological principle describing how memory strength decreases over time [S1]. Its memory design incorporates a memory storage data repository, a memory retriever for context-specific recollection, and a memory updater that allows the AI to remember, selectively forget, and strengthen memories based on the elapsed time and relative significance of the memory [S1, S3, S5]. In contrast, HippoRAG is inspired by the hippocampal indexing theory of human long-term memory, mimicking the different roles of the neocortex and hippocampus [S2]. HippoRAG's memory design synergistically orchestrates LLMs, knowledge graphs, and the Personalized PageRank algorithm to enable deeper and more efficient knowledge integration over new experiences [S2].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2305_10250",
+        "paper_title": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2305_10250__s03__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.10250"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2405_14831",
+        "paper_title": "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2405_14831__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2405.14831"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2305_10250",
+        "paper_title": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+        "section_name": "2 MemoryBank: A Novel Memory Mechanism Tailored for LLMs",
+        "page_number": 3,
+        "chunk_id": "arxiv_2305_10250__s04__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.10250"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2405_14831",
+        "paper_title": "HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models",
+        "section_name": "2 HippoRAG",
+        "page_number": 3,
+        "chunk_id": "arxiv_2405_14831__s04__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2405.14831"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2305_10250",
+        "paper_title": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2305_10250__s02__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.10250"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2627.5,
+    "tokens": {
+      "input_tokens": 1274,
+      "output_tokens": 205,
+      "total_tokens": 1479
+    },
+    "estimated_cost_usd": 0.000895,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "How do HippoRAG (arxiv_2405_14831) and MemoryBank (arxiv_2305_10250) differ in their memory design and biological or psychological inspiration?",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1007.8
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1619.6
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2305_10250",
+        "arxiv_2405_14831"
+      ],
+      "expected_paper_recall": 1.0,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 2,
+      "total_out_of_8": 8,
+      "pct": 100.0,
+      "rationale": "The system accurately compares HippoRAG and MemoryBank, citing both papers correctly and detailing their distinct inspirations (hippocampal indexing theory vs. Ebbinghaus forgetting curve) and memory mechanisms using the provided evidence."
+    }
+  },
+  {
+    "question_id": "CP08",
+    "category": "comparison",
+    "question": "Compare AutoGen (arxiv_2308_08155) and MetaGPT (arxiv_2308_00352) as multi-agent collaboration frameworks.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_27dfd3922ccd",
+    "intent": "baseline",
+    "answer": "AutoGen and MetaGPT differ primarily in their scope and design. MetaGPT is a specialized multi-agent conversation framework designed for automatic software development by assigning specific roles to GPTs [S1]. In contrast, AutoGen is a generic infrastructure designed to facilitate building applications across various scenarios [S1]. According to the framework comparison, AutoGen provides infrastructure and supports flexible conversation patterns, human involvement (chat/skip), and execution capabilities [S2]. MetaGPT, on the other hand, is execution-capable [S2], but it lacks general infrastructure support and features a static conversation pattern without human involvement in the compared aspects [S2].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2308_08155",
+        "paper_title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+        "section_name": "Multi-Agent Systems:",
+        "page_number": 14,
+        "chunk_id": "arxiv_2308_08155__s20__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.08155"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2308_08155",
+        "paper_title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+        "section_name": "Multi-Agent Systems:",
+        "page_number": 14,
+        "chunk_id": "arxiv_2308_08155__s20__c005",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.08155"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2308_08155",
+        "paper_title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+        "section_name": "Manual Evaluation Comparing ChatGPT + Code Interpreter and AutoGen-based OptiGuide.",
+        "page_number": 27,
+        "chunk_id": "arxiv_2308_08155__s29__c005",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.08155"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2308_08155",
+        "paper_title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+        "section_name": "Multi-Agent Systems:",
+        "page_number": 14,
+        "chunk_id": "arxiv_2308_08155__s20__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.08155"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2308_08155",
+        "paper_title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2308_08155__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.08155"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2610.3,
+    "tokens": {
+      "input_tokens": 1340,
+      "output_tokens": 157,
+      "total_tokens": 1497
+    },
+    "estimated_cost_usd": 0.000795,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Compare AutoGen (arxiv_2308_08155) and MetaGPT (arxiv_2308_00352) as multi-agent collaboration frameworks.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 923.0
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1687.2
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2308_08155"
+      ],
+      "expected_paper_recall": 0.5,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 1,
+      "evidence_grounding": 1,
+      "citation_accuracy": 1,
+      "completeness": 1,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "The system only retrieved chunks for AutoGen (arxiv_2308_08155) and incorrectly cited S1 and S2 for both papers' claims, missing the actual text of MetaGPT. However, it attempted a reasonable comparison based on its available context."
+    }
+  },
+  {
+    "question_id": "CP09",
+    "category": "comparison",
+    "question": "Compare Toolformer (arxiv_2302_04761) and Gorilla (arxiv_2305_15334) in how they teach LLMs to invoke external tools or APIs accurately.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_5149101078f5",
+    "intent": "baseline",
+    "answer": "Toolformer represents a preliminary exploration of tool usage in LLMs, focusing on specific tools such as web-browsing, calculators, translation systems, and Python interpreters [S1]. However, according to the Gorilla paper, works like Toolformer primarily aim at showcasing the potential of prompting LLMs rather than establishing a systematic method for training (including fine-tuning) and evaluation [S2]. In contrast, Gorilla is a fine-tuned LLaMA-based model that concentrates on a systematic pipeline, evaluation, and a vast array of open-ended API calls [S1, S2, S3]. Furthermore, Gorilla mitigates API call hallucinations and can be combined with a document retriever to adapt to test-time document or version changes [S3].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2305_15334",
+        "paper_title": "Gorilla: Large Language Model Connected with Massive APIs",
+        "section_name": "2 Related Work",
+        "page_number": 3,
+        "chunk_id": "arxiv_2305_15334__s04__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.15334"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2305_15334",
+        "paper_title": "Gorilla: Large Language Model Connected with Massive APIs",
+        "section_name": "2 Related Work",
+        "page_number": 3,
+        "chunk_id": "arxiv_2305_15334__s04__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.15334"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2305_15334",
+        "paper_title": "Gorilla: Large Language Model Connected with Massive APIs",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2305_15334__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.15334"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2305_15334",
+        "paper_title": "Gorilla: Large Language Model Connected with Massive APIs",
+        "section_name": "1 Introduction",
+        "page_number": 1,
+        "chunk_id": "arxiv_2305_15334__s03__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.15334"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2305_15334",
+        "paper_title": "Gorilla: Large Language Model Connected with Massive APIs",
+        "section_name": "References",
+        "page_number": 10,
+        "chunk_id": "arxiv_2305_15334__s16__c007",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.15334"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2600.5,
+    "tokens": {
+      "input_tokens": 1444,
+      "output_tokens": 181,
+      "total_tokens": 1625
+    },
+    "estimated_cost_usd": 0.000886,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Compare Toolformer (arxiv_2302_04761) and Gorilla (arxiv_2305_15334) in how they teach LLMs to invoke external tools or APIs accurately.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 893.1
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1707.3
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2305_15334"
+      ],
+      "expected_paper_recall": 0.5,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 1,
+      "evidence_grounding": 2,
+      "citation_accuracy": 1,
+      "completeness": 1,
+      "total_out_of_8": 5,
+      "pct": 62.5,
+      "rationale": "The system correctly compares the models based on the provided evidence chunks (which only contained Gorilla chunks), but fails to cite Toolformer's paper directly or detail its specific self-supervised loss mechanism due to missing local evidence for Toolformer."
+    }
+  },
+  {
+    "question_id": "CP10",
+    "category": "comparison",
+    "question": "Compare FActScore (arxiv_2305_14251) and Chain-of-Verification (arxiv_2309_11495) in terms of whether they evaluate vs actively mitigate hallucinations.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_ceb301b38869",
+    "intent": "baseline",
+    "answer": "Chain-of-Verification (CoVe) is a method designed to actively mitigate and reduce hallucinations in large language models by drafting an initial response, planning verification questions, answering them independently, and generating a revised verified response [S1, S4, S5]. In contrast, FActScore is a metric (developed by Min et al. (2023)) used to evaluate and fact-check text generation responses (such as biographies) using a retrieval-augmented language model [S2, S3].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "ABSTRACT",
+        "page_number": 1,
+        "chunk_id": "arxiv_2309_11495__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "4.3 RESULTS",
+        "page_number": 6,
+        "chunk_id": "arxiv_2309_11495__s17__c009",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "4.1.4 LONGFORM GENERATION OF BIOGRAPHIES",
+        "page_number": 6,
+        "chunk_id": "arxiv_2309_11495__s15__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2309_11495__s03__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "1 INTRODUCTION",
+        "page_number": 1,
+        "chunk_id": "arxiv_2309_11495__s03__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2394.3,
+    "tokens": {
+      "input_tokens": 1313,
+      "output_tokens": 133,
+      "total_tokens": 1446
+    },
+    "estimated_cost_usd": 0.000726,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Compare FActScore (arxiv_2305_14251) and Chain-of-Verification (arxiv_2309_11495) in terms of whether they evaluate vs actively mitigate hallucinations.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 998.4
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1395.8
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2309_11495"
+      ],
+      "expected_paper_recall": 0.5,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 2,
+      "evidence_grounding": 2,
+      "citation_accuracy": 1,
+      "completeness": 2,
+      "total_out_of_8": 7,
+      "pct": 87.5,
+      "rationale": "The system correctly contrasts FActScore as an evaluation metric with Chain-of-Verification as an active mitigation method, covering all required points. However, because it is running in plain_rag mode with only one paper in the local index, the citations incorrectly label FActScore with S2/S3 which actually belong to the CoVe paper."
+    }
+  },
+  {
+    "question_id": "DV01",
+    "category": "discovery",
+    "question": "Find recent arXiv papers published in 2025 or 2026 on agentic RAG benchmarks and evaluation.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_e116665205e3",
+    "intent": "baseline",
+    "answer": "The retrieved passages do not contain any arXiv papers published in 2025 or 2026 on agentic RAG benchmarks and evaluation. The available references only list papers from 2023 and 2024 (e.g., [S1], [S2], [S3], [S4]).",
+    "limitations": "The retrieved passages lack papers published in 2025 or 2026 regarding agentic RAG benchmarks and evaluation. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2406_04744",
+        "paper_title": "CRAG -- Comprehensive RAG Benchmark",
+        "section_name": "References",
+        "page_number": 11,
+        "chunk_id": "arxiv_2406_04744__s16__c005",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2406.04744"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2406_04744",
+        "paper_title": "CRAG -- Comprehensive RAG Benchmark",
+        "section_name": "References",
+        "page_number": 11,
+        "chunk_id": "arxiv_2406_04744__s16__c007",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2406.04744"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2406_04744",
+        "paper_title": "CRAG -- Comprehensive RAG Benchmark",
+        "section_name": "References",
+        "page_number": 11,
+        "chunk_id": "arxiv_2406_04744__s16__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2406.04744"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c036",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2406_04744",
+        "paper_title": "CRAG -- Comprehensive RAG Benchmark",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2406_04744__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2406.04744"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2430.2,
+    "tokens": {
+      "input_tokens": 2140,
+      "output_tokens": 126,
+      "total_tokens": 2266
+    },
+    "estimated_cost_usd": 0.000957,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Find recent arXiv papers published in 2025 or 2026 on agentic RAG benchmarks and evaluation.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1002.4
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1427.6
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2312_10997",
+        "arxiv_2406_04744"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "As a plain RAG baseline without live search tools, the system correctly abstained from answering a discovery question requiring 2025/2026 papers, resulting in factual/completeness scores of 0 and grounded/citation scores of 2."
+    }
+  },
+  {
+    "question_id": "DV02",
+    "category": "discovery",
+    "question": "Discover recent arXiv work from 2025 or 2026 on GraphRAG optimization, indexing cost, or dynamic graph updates.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_c094d18a61be",
+    "intent": "baseline",
+    "answer": "The retrieved passages do not contain any works from 2025 or 2026 on GraphRAG optimization, indexing cost, or dynamic graph updates. The available references only list works up to 2024 (e.g., arXiv:2404.16130, arXiv:2402.07630) [S1, S3, S4].",
+    "limitations": "The retrieved passages lack papers from 2025 or 2026 covering GraphRAG optimization, indexing costs, or dynamic graph updates. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2404_16130",
+        "paper_title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+        "section_name": "References",
+        "page_number": 12,
+        "chunk_id": "arxiv_2404_16130__s29__c013",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2404.16130"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2404_16130",
+        "paper_title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+        "section_name": "6.2 Future work",
+        "page_number": 12,
+        "chunk_id": "arxiv_2404_16130__s26__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2404.16130"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2404_16130",
+        "paper_title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+        "section_name": "References",
+        "page_number": 12,
+        "chunk_id": "arxiv_2404_16130__s29__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2404.16130"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2404_16130",
+        "paper_title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+        "section_name": "References",
+        "page_number": 12,
+        "chunk_id": "arxiv_2404_16130__s29__c017",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2404.16130"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2404_16130",
+        "paper_title": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization",
+        "section_name": "2.1 RAG Approaches and Systems",
+        "page_number": 2,
+        "chunk_id": "arxiv_2404_16130__s04__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2404.16130"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 5090.1,
+    "tokens": {
+      "input_tokens": 1908,
+      "output_tokens": 148,
+      "total_tokens": 2056
+    },
+    "estimated_cost_usd": 0.000942,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Discover recent arXiv work from 2025 or 2026 on GraphRAG optimization, indexing cost, or dynamic graph updates.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 920.9
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 4169.2
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2404_16130"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "As a plain RAG baseline without search capability, the system honestly reports that local papers cannot answer the 2025/2026 discovery request. Per instructions, factual_correctness and completeness are 0, while evidence_grounding and citation_accuracy are 2."
+    }
+  },
+  {
+    "question_id": "DV03",
+    "category": "discovery",
+    "question": "Find new arXiv papers on memory architectures or benchmarks for LLM agents published after March 2025.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_11b400595f5b",
+    "intent": "baseline",
+    "answer": "The retrieved passages do not contain any arXiv papers on memory architectures or benchmarks for LLM agents published after March 2025. The only paper present in the retrieved passages is A-MEM: Agentic Memory for LLM Agents (arXiv:2502.12110), which was published in February 2025 [S1].",
+    "limitations": "The retrieved passages do not contain any papers published after March 2025. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2502_12110__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "References",
+        "page_number": 10,
+        "chunk_id": "arxiv_2502_12110__s20__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "References",
+        "page_number": 10,
+        "chunk_id": "arxiv_2502_12110__s20__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "References",
+        "page_number": 10,
+        "chunk_id": "arxiv_2502_12110__s20__c006",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2502_12110__s02__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2833.8,
+    "tokens": {
+      "input_tokens": 1580,
+      "output_tokens": 121,
+      "total_tokens": 1701
+    },
+    "estimated_cost_usd": 0.000776,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Find new arXiv papers on memory architectures or benchmarks for LLM agents published after March 2025.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 922.4
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1911.3
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2502_12110"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "As a plain RAG baseline, the system honestly abstains because local papers cannot answer the discovery query for post-March 2025 papers; per instructions, factual_correctness and completeness are 0 while grounding and citation accuracy are 2."
+    }
+  },
+  {
+    "question_id": "DV04",
+    "category": "discovery",
+    "question": "Search arXiv for recent research (2025–2026) on multimodal agentic RAG combining vision-language models with retrieval.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_9046a2cd59a5",
+    "intent": "baseline",
+    "answer": "The retrieved passages do not contain research specifically discussing multimodal agentic RAG combining vision-language models with retrieval for the 2025–2026 period. They mention general retrieval-augmented generation surveys [S3], agentic memory/RAG mechanisms [S4], and older multimodal works like MuRAG from 2022 [S5], but lack specific literature addressing the exact combination requested for 2025–2026.",
+    "limitations": "The retrieved passages do not contain specific research papers from 2025-2026 covering multimodal agentic RAG combining vision-language models with retrieval. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c010",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c017",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "page_number": 1,
+        "chunk_id": "arxiv_2312_10997__s01__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2502_12110",
+        "paper_title": "A-MEM: Agentic Memory for LLM Agents",
+        "section_name": "2.2 Retrieval-Augmented Generation",
+        "page_number": 3,
+        "chunk_id": "arxiv_2502_12110__s05__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2502.12110"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2406_04744",
+        "paper_title": "CRAG -- Comprehensive RAG Benchmark",
+        "section_name": "References",
+        "page_number": 11,
+        "chunk_id": "arxiv_2406_04744__s16__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2406.04744"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2428.0,
+    "tokens": {
+      "input_tokens": 1746,
+      "output_tokens": 160,
+      "total_tokens": 1906
+    },
+    "estimated_cost_usd": 0.000924,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Search arXiv for recent research (2025–2026) on multimodal agentic RAG combining vision-language models with retrieval.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1028.0
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1399.9
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2312_10997",
+        "arxiv_2406_04744",
+        "arxiv_2502_12110"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "The system honestly abstained because local papers could not answer the discovery question, resulting in factual correctness and completeness scores of 0 while evidence grounding and citation accuracy are 2."
+    }
+  },
+  {
+    "question_id": "DV05",
+    "category": "discovery",
+    "question": "Find recent arXiv papers on reinforcement learning (e.g., GRPO or RLVR) applied to training search or RAG agents.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_d434317cbc9c",
+    "intent": "baseline",
+    "answer": "The retrieved passages mention past works and general concepts regarding the use of reinforcement learning for retrieval and RAG tasks (e.g., optimizing retrieval modules via reinforcement learning [S1] or training language models with reinforcement learning such as PPO [S2]). However, the retrieved passages do not contain specific recent arXiv papers discussing modern reinforcement learning techniques like GRPO or RLVR applied to training search or RAG agents.",
+    "limitations": "The retrieved passages mention general reinforcement learning applications for RAG and retrieval, but do not provide specific recent arXiv papers detailing methods like GRPO or RLVR for training search or RAG agents. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2005_11401",
+        "paper_title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+        "section_name": "5 Related Work",
+        "page_number": 8,
+        "chunk_id": "arxiv_2005_11401__s20__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2005.11401"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2310_11511",
+        "paper_title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+        "section_name": "2 RELATED WORK",
+        "page_number": 2,
+        "chunk_id": "arxiv_2310_11511__s04__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2310.11511"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2308_10144",
+        "paper_title": "ExpeL: LLM Agents Are Experiential Learners",
+        "section_name": "2 Related Work",
+        "page_number": 2,
+        "chunk_id": "arxiv_2308_10144__s04__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.10144"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2305_06983",
+        "paper_title": "Active Retrieval Augmented Generation",
+        "section_name": "References",
+        "page_number": 10,
+        "chunk_id": "arxiv_2305_06983__s25__c019",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.06983"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2776.9,
+    "tokens": {
+      "input_tokens": 1686,
+      "output_tokens": 149,
+      "total_tokens": 1835
+    },
+    "estimated_cost_usd": 0.000878,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Find recent arXiv papers on reinforcement learning (e.g., GRPO or RLVR) applied to training search or RAG agents.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 995.9
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1780.9
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2005_11401",
+        "arxiv_2305_06983",
+        "arxiv_2308_10144",
+        "arxiv_2310_11511",
+        "arxiv_2312_10997"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "As a plain RAG baseline without search_arxiv, the system correctly abstains because local papers cannot answer the discovery task, resulting in 0 for factual correctness and completeness, but 2 for evidence grounding and citation accuracy."
+    }
+  },
+  {
+    "question_id": "DV06",
+    "category": "discovery",
+    "question": "Discover recent arXiv papers on security, prompt injection, or corpus poisoning attacks against RAG systems.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_5ed7939132db",
+    "intent": "baseline",
+    "answer": "The retrieved passages do not contain information or papers specifically discussing prompt injection or corpus poisoning attacks against RAG systems. They only briefly mention data security challenges such as preventing the inadvertent disclosure of document sources or metadata [S1], and general RAG robustness regarding noise, irrelevant context, and counterfactual inputs [S2, S3, S4].",
+    "limitations": "The retrieved passages lack specific details and papers addressing prompt injection or corpus poisoning attacks against RAG systems. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "E. Production-Ready RAG",
+        "page_number": 15,
+        "chunk_id": "arxiv_2312_10997__s31__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c009",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "B. RAG Robustness",
+        "page_number": 14,
+        "chunk_id": "arxiv_2312_10997__s28__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2401_15884",
+        "paper_title": "Corrective Retrieval Augmented Generation",
+        "section_name": "Abstract",
+        "page_number": 1,
+        "chunk_id": "arxiv_2401_15884__s02__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.15884"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2401_05856",
+        "paper_title": "Seven Failure Points When Engineering a Retrieval Augmented Generation System",
+        "section_name": "REFERENCES",
+        "page_number": 6,
+        "chunk_id": "arxiv_2401_05856__s23__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2401.05856"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2624.9,
+    "tokens": {
+      "input_tokens": 1561,
+      "output_tokens": 119,
+      "total_tokens": 1680
+    },
+    "estimated_cost_usd": 0.000766,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Discover recent arXiv papers on security, prompt injection, or corpus poisoning attacks against RAG systems.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1026.2
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1598.7
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2312_10997",
+        "arxiv_2401_05856",
+        "arxiv_2401_15884"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "The system honestly abstained because local papers cannot answer the discovery query (Plain RAG baseline), resulting in 0 for factual correctness and completeness, but 2 for grounding and citation accuracy as it correctly noted the limitation based on the provided sources."
+    }
+  },
+  {
+    "question_id": "DV07",
+    "category": "discovery",
+    "question": "Find recent arXiv papers on Model Context Protocol (MCP) or standardized tool-use protocols for AI agents.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_f74e82ba21a7",
+    "intent": "baseline",
+    "answer": "The retrieved passages do not contain information about the Model Context Protocol (MCP) or specific standardized tool-use protocols for AI agents under that name, though they reference tool-use papers like Toolformer [S3, S5] and ToolLLM [S5], as well as structured communication interfaces for multi-agent frameworks [S4].",
+    "limitations": "The retrieved passages lack references to the Model Context Protocol (MCP) or specific standards regarding tool-use protocols for AI agents matching the user's specific query. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "2 RELATED WORK",
+        "page_number": 3,
+        "chunk_id": "arxiv_2308_00352__s04__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "REFERENCES",
+        "page_number": 10,
+        "chunk_id": "arxiv_2308_00352__s16__c017",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2303_11366",
+        "paper_title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "section_name": "References",
+        "page_number": 10,
+        "chunk_id": "arxiv_2303_11366__s18__c004",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2303.11366"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "3.2 COMMUNICATION PROTOCOL",
+        "page_number": 5,
+        "chunk_id": "arxiv_2308_00352__s07__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2308_00352",
+        "paper_title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "section_name": "REFERENCES",
+        "page_number": 10,
+        "chunk_id": "arxiv_2308_00352__s16__c012",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.00352"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2355.2,
+    "tokens": {
+      "input_tokens": 1659,
+      "output_tokens": 130,
+      "total_tokens": 1789
+    },
+    "estimated_cost_usd": 0.000823,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Find recent arXiv papers on Model Context Protocol (MCP) or standardized tool-use protocols for AI agents.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 850.9
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1504.2
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2303_11366",
+        "arxiv_2308_00352"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "The system honestly abstained due to lack of local papers on MCP, which scores 0 on factual correctness/completeness for discovery, but correctly grounds its limitation note and cites valid local evidence labels."
+    }
+  },
+  {
+    "question_id": "DV08",
+    "category": "discovery",
+    "question": "Search arXiv for recent papers (2025–2026) on deep research agents or autonomous scientific literature review agents.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_c76ffac671b5",
+    "intent": "baseline",
+    "answer": "The retrieved passages do not contain information or papers from 2025–2026 on deep research agents or autonomous scientific literature review agents. They only reference earlier works from 2023 and 2024, such as a retrieval-augmented generative agent for scientific research (PaperQA) from late 2023 [S2].",
+    "limitations": "The retrieved passages lack papers from the requested 2025-2026 timeframe regarding deep research or autonomous scientific literature review agents. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c022",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c010",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2308_10144",
+        "paper_title": "ExpeL: LLM Agents Are Experiential Learners",
+        "section_name": "2 Related Work",
+        "page_number": 2,
+        "chunk_id": "arxiv_2308_10144__s04__c001",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2308.10144"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2304_03442",
+        "paper_title": "Generative Agents: Interactive Simulacra of Human Behavior",
+        "section_name": "KEYWORDS",
+        "page_number": 2,
+        "chunk_id": "arxiv_2304_03442__s04__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2304.03442"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2305_16291",
+        "paper_title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+        "section_name": "References",
+        "page_number": 11,
+        "chunk_id": "arxiv_2305_16291__s18__c028",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2305.16291"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2214.6,
+    "tokens": {
+      "input_tokens": 1609,
+      "output_tokens": 133,
+      "total_tokens": 1742
+    },
+    "estimated_cost_usd": 0.000815,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Search arXiv for recent papers (2025–2026) on deep research agents or autonomous scientific literature review agents.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 827.7
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1386.8
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2304_03442",
+        "arxiv_2305_16291",
+        "arxiv_2308_10144",
+        "arxiv_2312_10997"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S2"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "The system honestly abstained because local papers cannot answer the discovery query, resulting in factual_correctness and completeness scores of 0, while evidence_grounding and citation_accuracy are 2 since it correctly identified the limitation using the provided citations without making false claims."
+    }
+  },
+  {
+    "question_id": "DV09",
+    "category": "discovery",
+    "question": "Find recent arXiv papers comparing RAG versus long-context LLMs on accuracy, latency, or cost in 2025 or 2026.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_904b53f40a48",
+    "intent": "baseline",
+    "answer": "The retrieved passages discuss comparisons between RAG and long-context LLMs in general terms—noting that long-context LLMs can handle over 200,000 tokens [S1], whereas RAG improves inference speed and operational efficiency through chunked retrieval and on-demand input while also offering observable and verifiable original references [S1]. However, the passages do not contain specific recent arXiv papers from 2025 or 2026 comparing RAG versus long-context LLMs on accuracy, latency, or cost.",
+    "limitations": "The retrieved passages do not include papers published in 2025 or 2026, nor do they provide specific empirical comparisons on accuracy or cost between RAG and long-context LLMs. (Plain RAG retrieves once without section-level reading, query rewriting, or arXiv discovery.)",
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "A. RAG vs Long Context",
+        "page_number": 14,
+        "chunk_id": "arxiv_2312_10997__s27__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2410_10813",
+        "paper_title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+        "section_name": "2 RELATED WORK",
+        "page_number": 2,
+        "chunk_id": "arxiv_2410_10813__s04__c009",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2410.10813"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2406_04744",
+        "paper_title": "CRAG -- Comprehensive RAG Benchmark",
+        "section_name": "References",
+        "page_number": 11,
+        "chunk_id": "arxiv_2406_04744__s16__c007",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2406.04744"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "A. RAG vs Long Context",
+        "page_number": 14,
+        "chunk_id": "arxiv_2312_10997__s27__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c037",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 2664.2,
+    "tokens": {
+      "input_tokens": 1816,
+      "output_tokens": 182,
+      "total_tokens": 1998
+    },
+    "estimated_cost_usd": 0.001,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Find recent arXiv papers comparing RAG versus long-context LLMs on accuracy, latency, or cost in 2025 or 2026.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 928.6
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=True).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 1735.5
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2312_10997",
+        "arxiv_2406_04744",
+        "arxiv_2410_10813"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": true,
+      "guardrails_respected": true,
+      "insufficient_evidence": true
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "As a plain RAG baseline without search capability, the system honestly abstained from finding 2025/2026 papers, meaning factual and completeness scores are 0 per discovery rules, while grounding and citations are 2."
+    }
+  },
+  {
+    "question_id": "DV10",
+    "category": "discovery",
+    "question": "Discover recent arXiv papers on citation faithfulness, attribution verification, or groundedness scoring for RAG systems.",
+    "mode": "plain_rag",
+    "status": "ok",
+    "trace_id": "tr_609729667558",
+    "intent": "baseline",
+    "answer": "The retrieved passages mention several papers and evaluation frameworks related to RAG systems, attribution verification, and hallucination estimation. These include ARES, an automated evaluation framework for RAG systems [S1, S5], Ragas for automated evaluation [S2, S5], and Chain-of-Verification to reduce hallucinations [S3]. Additionally, related works and resources discuss estimating faithfulness using LLMs [S2], linking generated responses to facts from external knowledge bases [S2, S3], and datasets/guidelines such as LongEval, Hagrid, and ALCE [S5].",
+    "limitations": null,
+    "citations": [
+      {
+        "label": "S1",
+        "paper_id": "arxiv_2311_09476",
+        "paper_title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "section_name": "2 Related Work",
+        "page_number": 2,
+        "chunk_id": "arxiv_2311_09476__s06__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2311.09476"
+      },
+      {
+        "label": "S2",
+        "paper_id": "arxiv_2309_15217",
+        "paper_title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+        "section_name": "2 Related Work",
+        "page_number": 2,
+        "chunk_id": "arxiv_2309_15217__s04__c000",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.15217"
+      },
+      {
+        "label": "S3",
+        "paper_id": "arxiv_2309_11495",
+        "paper_title": "Chain-of-Verification Reduces Hallucination in Large Language Models",
+        "section_name": "2 RELATED WORK",
+        "page_number": 2,
+        "chunk_id": "arxiv_2309_11495__s04__c003",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2309.11495"
+      },
+      {
+        "label": "S4",
+        "paper_id": "arxiv_2312_10997",
+        "paper_title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+        "section_name": "REFERENCES",
+        "page_number": 17,
+        "chunk_id": "arxiv_2312_10997__s34__c009",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2312.10997"
+      },
+      {
+        "label": "S5",
+        "paper_id": "arxiv_2311_09476",
+        "paper_title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+        "section_name": "2 Related Work",
+        "page_number": 2,
+        "chunk_id": "arxiv_2311_09476__s06__c002",
+        "source_type": "local_index",
+        "url": "https://arxiv.org/abs/2311.09476"
+      }
+    ],
+    "discovered_papers": [],
+    "tool_calls_used": 1,
+    "max_tool_calls": 1,
+    "rewrite_count": 0,
+    "max_query_rewrites": 0,
+    "duration_ms": 5361.1,
+    "tokens": {
+      "input_tokens": 1591,
+      "output_tokens": 149,
+      "total_tokens": 1740
+    },
+    "estimated_cost_usd": 0.00085,
+    "trace_steps": [
+      {
+        "step_index": 1,
+        "event_type": "baseline_retrieval",
+        "tool_name": "search_index",
+        "tool_args": {
+          "query": "Discover recent arXiv papers on citation faithfulness, attribution verification, or groundedness scoring for RAG systems.",
+          "k": 5
+        },
+        "reason": "Plain RAG baseline always performs exactly one local vector search.",
+        "summary": "Retrieved 5 passages from Qdrant via LangChain retriever.",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 888.4
+      },
+      {
+        "step_index": 2,
+        "event_type": "synthesis",
+        "tool_name": null,
+        "tool_args": null,
+        "reason": "Generate single-shot structured answer with explicit abstention flag.",
+        "summary": "Generated baseline response (insufficient_evidence=False).",
+        "query_before": null,
+        "query_after": null,
+        "grading_sufficient": null,
+        "grading_score": null,
+        "duration_ms": 4472.6
+      }
+    ],
+    "metrics": {
+      "retrieved_paper_ids": [
+        "arxiv_2309_11495",
+        "arxiv_2309_15217",
+        "arxiv_2311_09476",
+        "arxiv_2312_10997"
+      ],
+      "expected_paper_recall": null,
+      "tools_executed": [
+        "search_index"
+      ],
+      "tool_selection_appropriate": null,
+      "has_valid_arxiv_discovery": false,
+      "cited_labels_in_answer": [
+        "S1",
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "fabricated_labels": [],
+      "citation_format_valid": true,
+      "abstention_appropriate": false,
+      "guardrails_respected": true,
+      "insufficient_evidence": false
+    },
+    "rubric": {
+      "scoring_method": "llm_assisted_provisional_pending_human_review",
+      "factual_correctness": 0,
+      "evidence_grounding": 2,
+      "citation_accuracy": 2,
+      "completeness": 0,
+      "total_out_of_8": 4,
+      "pct": 50.0,
+      "rationale": "The system used the plain_rag baseline instead of search_arxiv for a discovery question, failing the discovery task according to the evaluation instructions, while correctly citing the provided local index papers."
+    }
+  }
+]
